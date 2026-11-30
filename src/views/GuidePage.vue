@@ -48,12 +48,11 @@
             </h3>
             <p>{{ t('guide-analyze-desc') }}</p>
             <ul class="feature-list">
-              <li><strong>Peak Level (dBFS):</strong> {{ t('guide-analyze-peak-desc') }}</li>
-              <li><strong>RMS Level (dBFS):</strong> {{ t('guide-analyze-rms-desc') }}</li>
+              <li><strong>Peak:</strong> {{ t('guide-analyze-peak-desc') }}</li>
+              <li><strong>RMS:</strong> {{ t('guide-analyze-rms-desc') }}</li>
               <li><strong>LUFS:</strong> {{ t('guide-analyze-lufs-desc') }}</li>
-              <li><strong>Dynamic Range:</strong> {{ t('guide-analyze-dynamic-desc') }}</li>
-              <li><strong>Clipping:</strong> {{ t('guide-analyze-clipping-desc') }}</li>
-              <li><strong>Noise Floor:</strong> {{ t('guide-analyze-noise-desc') }}</li>
+              <li><strong>True Peak:</strong> {{ t('guide-analyze-truepeak-desc') }}</li>
+              <li><strong>LRA:</strong> {{ t('guide-analyze-lra-desc') }}</li>
             </ul>
           </div>
         </section>

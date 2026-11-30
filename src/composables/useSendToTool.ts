@@ -29,17 +29,14 @@ export function useSendToTool(
     isSending.value = true
     sentToTool.value = null
 
-    try {
-      // Open the window SYNCHRONOUSLY within the user-gesture context so the
-      // browser popup-blocker does not suppress it. autoShare() has already
-      // pre-populated IndexedDB after the last processing step, so the target
-      // tool will find the files immediately on load.
-      const separator = tool.url.includes('?') ? '&' : '?'
-      const targetUrl = `${tool.url}${separator}source=audionormalizer`
-      window.open(targetUrl, '_blank')
-      sentToTool.value = tool.key
+    // Open a blank tab SYNCHRONOUSLY within the user gesture so the popup
+    // blocker lets it through, write the files to IndexedDB, and only then
+    // point the tab at the target tool, so it finds the files on its first read.
+    // The normalizer writes to IndexedDB only here, not after every edit.
+    const win = window.open('about:blank', '_blank')
+    if (win) win.opener = null
 
-      // Refresh IndexedDB in the background with the latest buffers.
+    try {
       const blobs = getFiles()
         .map((f) => {
           const buf = f.processedBuffer ?? f.originalBuffer
@@ -50,12 +47,17 @@ export function useSendToTool(
         })
         .filter((x): x is { name: string; blob: Blob } => x !== null)
 
-      if (blobs.length > 0) {
-        await shareFiles(blobs, 'audionormalizer')
-      }
+      await shareFiles(blobs, 'audionormalizer')
+
+      const separator = tool.url.includes('?') ? '&' : '?'
+      const targetUrl = `${tool.url}${separator}source=audionormalizer`
+      if (win && !win.closed) win.location.href = targetUrl
+      else window.open(targetUrl, '_blank')
+      sentToTool.value = tool.key
       onResult?.({ ok: true, tool })
     } catch (error) {
       console.error('[AudioNormalizer] sendToTool failed:', error)
+      win?.close()
       onResult?.({ ok: false, tool })
     } finally {
       isSending.value = false

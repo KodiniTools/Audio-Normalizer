@@ -80,6 +80,11 @@ export interface DspParams {
   targetLufs?: number
   targetDbtp?: number
   maxRmsGain?: number
+  /**
+   * What 'rmsScale' measures: 'windowed' (default, louder half of 400 ms
+   * blocks) or 'overall' (plain RMS of the whole file, as shown in the row).
+   */
+  rmsMeasure?: 'windowed' | 'overall'
   /** Linear gain for the 'gain' op (album mode). */
   gain?: number
   nrOverSubtraction?: number

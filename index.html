@@ -122,7 +122,7 @@
         "@type": "WebApplication",
         "name": "Audio Normalizer",
         "url": "https://kodinitools.com/audionormalisierer/",
-        "description": "Professionelle Audio-Normalisierung direkt im Browser: EBU R128 (LUFS), RMS und Peak, mit Batch-Verarbeitung und Export als WAV, MP3 und WebM. Kostenlos, ohne Upload und vollständig lokal.",
+        "description": "Professionelle Audio-Normalisierung direkt im Browser: EBU R128 (LUFS), Plattform-Presets und RMS, mit Batch-Verarbeitung und Export als WAV, MP3 und WebM. Kostenlos, ohne Upload und vollständig lokal.",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (Web Browser)",
         "browserRequirements": "Requires a modern browser with Web Audio API and Web Workers",
@@ -135,7 +135,7 @@
         },
         "featureList": [
           "EBU R128 / LUFS Lautheitsnormalisierung",
-          "RMS- und Peak-Normalisierung",
+          "RMS- und dB-Normalisierung",
           "True-Peak-Limiting",
           "Plattform-Presets (Spotify, YouTube, Apple Music, Podcast u. a.)",
           "Rauschunterdrückung, Clipping-Reduktion, Dynamikkompression",
@@ -210,10 +210,10 @@
           },
           {
             "@type": "Question",
-            "name": "Wie funktioniert die Stille-Erkennung?",
+            "name": "Kann der Audio Normalizer Stille entfernen?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Die Stille-Erkennung analysiert Ihre Audio-Datei und identifiziert Bereiche mit sehr geringer Lautstärke am Anfang und Ende. Diese können automatisch entfernt werden, um saubere Audio-Dateien zu erhalten."
+              "text": "Nein. Der Audio Normalizer passt nur die Lautstärke an, die Länge der Datei bleibt gleich. Um Stille am Anfang oder Ende zu entfernen, nutzen Sie zuerst den Audio-Schneider von KodiniTools."
             }
           },
           {
@@ -221,7 +221,7 @@
             "name": "Kann ich mehrere Dateien gleichzeitig verarbeiten?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja! Der Audio Normalizer unterstützt Batch-Verarbeitung. Sie können mehrere Audio-Dateien gleichzeitig hochladen und verarbeiten lassen."
+              "text": "Ja! Der Audio Normalizer unterstützt Batch-Verarbeitung. Sie können mehrere Audio-Dateien gleichzeitig laden und verarbeiten lassen."
             }
           },
           {

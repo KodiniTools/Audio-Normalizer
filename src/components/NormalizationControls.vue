@@ -9,7 +9,7 @@
             v-model.number="globalRmsValue"
             type="number"
             step="0.01"
-            min="0"
+            min="0.01"
             max="1"
             class="ctrl-input"
             :disabled="isProcessing"

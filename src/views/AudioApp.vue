@@ -63,6 +63,7 @@
   import { useAudioStore } from '../stores/audioStore'
   import { useSharedFiles } from '../composables/useSharedFiles'
   import { useUndoRedoShortcuts } from '../composables/useUndoRedoShortcuts'
+  import { useLeaveWarning } from '../composables/useLeaveWarning'
   import HeaderControls from '../components/HeaderControls.vue'
   import PresetSelector from '../components/PresetSelector.vue'
   import AppDropZone from '../components/AppDropZone.vue'
@@ -88,6 +89,9 @@
 
   // Ctrl/Cmd+Z → undo, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y → redo (only on the app page).
   useUndoRedoShortcuts(store.undo, store.redo)
+
+  // Closing or reloading the tab would discard the loaded files and history.
+  useLeaveWarning(() => audioFiles.value.length > 0)
 
   const statusIcons = {
     success: CheckCircle,

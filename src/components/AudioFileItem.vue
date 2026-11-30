@@ -100,7 +100,7 @@
           v-model.number="localRms"
           type="number"
           step="0.01"
-          min="0"
+          min="0.01"
           max="1"
           class="item-input"
         />
@@ -126,7 +126,12 @@
       </button>
       <div class="input-pair">
         <label class="input-label">{{ t('app.format') }}</label>
-        <select v-model="localFormat" class="item-select" :aria-label="t('app.downloadFormat')">
+        <select
+          v-model="localFormat"
+          class="item-select"
+          :aria-label="t('app.downloadFormat')"
+          @change="formatTouched = true"
+        >
           <option value="wav">WAV</option>
           <option value="mp3">MP3 320 kbps</option>
           <option value="webm">WebM / Opus</option>
@@ -160,8 +165,16 @@
   const peakInputId = useId()
 
   const localRms = ref(props.file.rms || 0)
-  // Per-file export format, seeded from the global default at mount time.
+  // Per-file export format: follows the global default until the user picks a
+  // format in this row.
   const localFormat = ref(props.defaultFormat)
+  const formatTouched = ref(false)
+  watch(
+    () => props.defaultFormat,
+    (v) => {
+      if (!formatTouched.value) localFormat.value = v
+    },
+  )
 
   watch(
     () => props.file.rms,

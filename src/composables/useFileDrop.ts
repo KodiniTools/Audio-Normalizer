@@ -1,5 +1,4 @@
 import { ref, onMounted, onUnmounted } from 'vue'
-import { isAudioFile } from '../utils/audioUtils'
 
 export function useFileDrop(handleFilesInput: (files: File[]) => void) {
   const fileInputRef = ref<HTMLInputElement | null>(null)
@@ -54,8 +53,8 @@ export function useFileDrop(handleFilesInput: (files: File[]) => void) {
       .filter((e): e is FileSystemEntry => e !== null)
     await Promise.all(entries.map((e) => readEntry(e, collected)))
 
-    const audioOnly = collected.filter(isAudioFile)
-    if (audioOnly.length > 0) handleFilesInput(audioOnly)
+    // Unfiltered: handleFilesInput reports every file that is not audio.
+    if (collected.length > 0) handleFilesInput(collected)
   }
 
   const handlePaste = (event: ClipboardEvent): void => {
@@ -65,7 +64,7 @@ export function useFileDrop(handleFilesInput: (files: File[]) => void) {
     for (const item of Array.from(items)) {
       if (item.kind === 'file') {
         const file = item.getAsFile()
-        if (file && isAudioFile(file)) files.push(file)
+        if (file) files.push(file)
       }
     }
     if (files.length > 0) handleFilesInput(files)

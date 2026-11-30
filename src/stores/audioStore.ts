@@ -5,6 +5,12 @@ import {
   calculateRMS,
   calculatePeak,
   dbToRms,
+  isValidRms,
+  isValidDb,
+  RMS_MIN,
+  RMS_MAX,
+  DB_MIN,
+  DB_MAX,
   isAudioFile,
   bufferToWave,
   triggerDownload,
@@ -15,7 +21,6 @@ import {
   loudnessReportToCsv,
   loudnessReportToJson,
 } from '../utils/loudnessReport'
-import { shareFiles } from '../utils/sharedFileRepository'
 import { dspPool } from '../utils/dspPool'
 import { computeEnvelope } from '../utils/waveform'
 import { albumGain } from '../utils/loudnessMath'
@@ -351,8 +356,6 @@ export const useAudioStore = defineStore('audio', () => {
     const entry = undoStep()
     if (!entry) return false
     setStatus(t('history.undone', { action: t(entry.label.key, entry.label.params) }), 'info')
-    // Keep the IndexedDB hand-off in step with the restored takes (same as every edit).
-    void autoShare()
     return true
   }
 
@@ -361,7 +364,6 @@ export const useAudioStore = defineStore('audio', () => {
     const entry = redoStep()
     if (!entry) return false
     setStatus(t('history.redone', { action: t(entry.label.key, entry.label.params) }), 'info')
-    void autoShare()
     return true
   }
 
@@ -392,7 +394,6 @@ export const useAudioStore = defineStore('audio', () => {
     } else if (last) {
       setStatus(t('history.redone', { action: t(last.label.key, last.label.params) }), 'info')
     }
-    void autoShare()
     return true
   }
 
@@ -540,24 +541,6 @@ export const useAudioStore = defineStore('audio', () => {
     return buildFileData(buffer, name, fileRef)
   }
 
-  // ── Auto-share: write processed buffers to IndexedDB after each operation ──
-
-  const autoShare = async (): Promise<void> => {
-    const toShare = audioFiles.value.filter((f) => f.processedBuffer)
-    if (toShare.length === 0) return
-    try {
-      const blobs = toShare.map((f) => {
-        const buf = f.processedBuffer!
-        const blob = bufferToWave(buf, 0, buf.length)
-        const baseName = f.name.replace(/\.[^/.]+$/, '')
-        return { name: `${baseName}.wav`, blob }
-      })
-      await shareFiles(blobs, 'audionormalizer')
-    } catch (e) {
-      console.warn('[AudioNormalizer] autoShare failed:', e)
-    }
-  }
-
   // ── File Handling ──────────────────────────────────────────────────────────
 
   const handleFilesInput = async (files: File[]): Promise<void> => {
@@ -691,11 +674,7 @@ export const useAudioStore = defineStore('audio', () => {
     successMsg: string,
     op: DspOp,
     params: DspParams,
-    {
-      fromOriginal = false,
-      markR128 = false,
-      only,
-    }: { fromOriginal?: boolean; markR128?: boolean; only?: AudioFileData[] } = {},
+    { markR128 = false, only }: { markR128?: boolean; only?: AudioFileData[] } = {},
   ): Promise<void> => {
     if (audioFiles.value.length === 0) return
     // Only the marked (selected) files in the interactive playlist are edited.
@@ -708,9 +687,8 @@ export const useAudioStore = defineStore('audio', () => {
     setProgress(label, 0)
 
     const jobs = files.map((file) => {
-      const source = fromOriginal
-        ? file.originalBuffer
-        : (file.processedBuffer ?? file.originalBuffer)
+      // Every operation builds on the current take, so earlier edits are kept.
+      const source = file.processedBuffer ?? file.originalBuffer
       return { op, channels: copyChannels(source), sampleRate: source.sampleRate, params }
     })
 
@@ -719,6 +697,7 @@ export const useAudioStore = defineStore('audio', () => {
     )
 
     const changes: { id: string; before: FileTake; after: FileTake }[] = []
+    const failed: string[] = []
     results.forEach((res, i) => {
       const file = files[i]
       if (!res.ok) {
@@ -726,6 +705,7 @@ export const useAudioStore = defineStore('audio', () => {
           setStatus(t('status.tooQuiet', { name: file.name }), 'warning')
         } else {
           console.error(`[${label}] ${file.name}:`, res.error)
+          failed.push(file.name)
         }
         return
       }
@@ -736,6 +716,15 @@ export const useAudioStore = defineStore('audio', () => {
 
     isProcessing.value = false
     endLoading()
+    // Failed files are reported; files that could not be edited (too quiet,
+    // worker error) leave no history entry and no success message.
+    if (failed.length > 0) {
+      setStatus(
+        t('status.batchFailed', { count: failed.length, names: failed.join(', ') }),
+        'error',
+      )
+    }
+    if (changes.length === 0) return
     const r128Before = r128Applied.value
     if (markR128) r128Applied.value = true
     recordEdit(
@@ -743,26 +732,35 @@ export const useAudioStore = defineStore('audio', () => {
       changes,
       r128Before,
     )
-    setStatus(successMsg, 'success')
-    await autoShare()
+    if (failed.length === 0) setStatus(successMsg, 'success')
   }
 
-  const applyGlobalRms = (): Promise<void> =>
-    runDspBatch(t('dsp.rmsScaling'), t('status.rmsDone'), 'rmsScale', {
+  const applyGlobalRms = async (): Promise<void> => {
+    if (!isValidRms(globalRmsValue.value)) {
+      setStatus(t('status.invalidRms', { min: RMS_MIN, max: RMS_MAX }), 'warning')
+      return
+    }
+    await runDspBatch(t('dsp.rmsScaling'), t('status.rmsDone'), 'rmsScale', {
       targetRms: globalRmsValue.value,
       targetDbtp: CONSTANTS.TRUE_PEAK_LIMIT_DBTP,
       maxRmsGain: 10,
     })
+  }
 
-  const applyGlobalDb = (): Promise<void> =>
-    runDspBatch(t('dsp.dbScaling'), t('status.dbDone'), 'rmsScale', {
+  const applyGlobalDb = async (): Promise<void> => {
+    if (!isValidDb(globalDbValue.value)) {
+      setStatus(t('status.invalidDb', { min: DB_MIN, max: DB_MAX }), 'warning')
+      return
+    }
+    await runDspBatch(t('dsp.dbScaling'), t('status.dbDone'), 'rmsScale', {
       targetRms: dbToRms(globalDbValue.value),
       targetDbtp: CONSTANTS.TRUE_PEAK_LIMIT_DBTP,
       maxRmsGain: 10,
     })
+  }
 
   // Album mode: step 1 measures the loudness blocks and true peak of every
-  // selected file (from the original), step 2 applies one gain to all of them.
+  // selected file (current take), step 2 applies one gain to all of them.
   // The gain targets the pooled album loudness and is lowered as a whole when
   // the loudest true peak would pass the limit, so the relations stay intact.
   const applyAlbumLoudness = async (
@@ -779,12 +777,15 @@ export const useAudioStore = defineStore('audio', () => {
     isProcessing.value = true
     setProgress(t('dsp.albumMeasure'), 0)
 
-    const jobs = files.map((file) => ({
-      op: 'albumMeasure' as DspOp,
-      channels: copyChannels(file.originalBuffer),
-      sampleRate: file.originalBuffer.sampleRate,
-      params: {},
-    }))
+    const jobs = files.map((file) => {
+      const source = file.processedBuffer ?? file.originalBuffer
+      return {
+        op: 'albumMeasure' as DspOp,
+        channels: copyChannels(source),
+        sampleRate: source.sampleRate,
+        params: {},
+      }
+    })
     const measured: DspJobResult[] = await dspPool.run(jobs, (done, total) =>
       setProgress(t('dsp.albumMeasure'), (done / total) * 100),
     )
@@ -816,7 +817,7 @@ export const useAudioStore = defineStore('audio', () => {
       }),
       'gain',
       { gain: album.gain },
-      { fromOriginal: true, markR128: true, only: files },
+      { markR128: true, only: files },
     )
   }
 
@@ -835,7 +836,7 @@ export const useAudioStore = defineStore('audio', () => {
             targetLufs: CONSTANTS.EBU_R128_TARGET_LUFS,
             targetDbtp: CONSTANTS.TRUE_PEAK_LIMIT_DBTP,
           },
-          { fromOriginal: true, markR128: true },
+          { markR128: true },
         )
 
   const applyPreset = (preset: Preset): Promise<void> =>
@@ -848,13 +849,13 @@ export const useAudioStore = defineStore('audio', () => {
       : runDspBatch(
           t('history.preset', { preset: t(`presets.${preset.id}`) }),
           t('status.presetDone', {
-            preset: preset.id,
+            preset: t(`presets.${preset.id}`),
             lufs: preset.lufs,
             dbtp: preset.truePeakDbtp,
           }),
           'ebur128',
           { targetLufs: preset.lufs, targetDbtp: preset.truePeakDbtp },
-          { fromOriginal: true, markR128: true },
+          { markR128: true },
         )
 
   const applyNoiseReductionAll = (): Promise<void> =>
@@ -935,9 +936,20 @@ export const useAudioStore = defineStore('audio', () => {
 
   // ── Individual File Operations ─────────────────────────────────────────────
 
+  // Row "Apply": brings the file's overall RMS (the value shown in the row) to
+  // the entered target. An unchanged value leaves the file untouched.
   const updateFile = async (updatedFile: AudioFileData): Promise<void> => {
     const file = audioFiles.value.find((f) => f.id === updatedFile.id)
     if (!file) return
+    const targetRms = updatedFile.targetRms
+    if (!isValidRms(targetRms)) {
+      setStatus(t('status.invalidRms', { min: RMS_MIN, max: RMS_MAX }), 'warning')
+      return
+    }
+    if (Math.abs(targetRms - file.rms) < 0.0005) {
+      setStatus(t('status.unchanged', { name: file.name }), 'info')
+      return
+    }
     isLoading.value = true
     loadingMessage.value = t('dsp.editingFile', { name: updatedFile.name })
     const source = file.processedBuffer ?? file.originalBuffer
@@ -947,9 +959,10 @@ export const useAudioStore = defineStore('audio', () => {
         channels: copyChannels(source),
         sampleRate: source.sampleRate,
         params: {
-          targetRms: updatedFile.targetRms ?? globalRmsValue.value,
+          targetRms,
           targetDbtp: CONSTANTS.TRUE_PEAK_LIMIT_DBTP,
           maxRmsGain: 10,
+          rmsMeasure: 'overall',
         },
       },
     ])
@@ -961,7 +974,7 @@ export const useAudioStore = defineStore('audio', () => {
           key: 'history.editFile',
           params: {
             name: file.name,
-            rms: Number(updatedFile.targetRms ?? globalRmsValue.value).toFixed(2),
+            rms: targetRms.toFixed(2),
           },
         },
         [{ id: file.id, before, after: takeOf(file) }],

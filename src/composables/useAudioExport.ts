@@ -254,6 +254,21 @@ export const exportFile = async (
   }
 }
 
+/**
+ * ZIP entry name that is not used yet: "Intro.wav", "Intro (2).wav", …
+ * Compared case-insensitively, because Windows and macOS treat "intro.wav" and
+ * "Intro.wav" as the same file when unpacking.
+ */
+export const uniqueEntryName = (filename: string, used: Set<string>): string => {
+  const dot = filename.lastIndexOf('.')
+  const base = dot > 0 ? filename.slice(0, dot) : filename
+  const ext = dot > 0 ? filename.slice(dot) : ''
+  let name = filename
+  for (let n = 2; used.has(name.toLowerCase()); n++) name = `${base} (${n})${ext}`
+  used.add(name.toLowerCase())
+  return name
+}
+
 export const exportAll = async (
   audioFiles: AudioFileData[],
   format: string,
@@ -281,6 +296,7 @@ export const exportAll = async (
 
   const zip = new JSZip()
   const total = audioFiles.length
+  const usedNames = new Set<string>()
 
   setProgress(t('dsp.export'), 0)
 
@@ -296,7 +312,7 @@ export const exportAll = async (
           setLoadingMessage(t('dsp.webmProgressFile', { name: file.name, pct }))
       })
 
-      zip.file(filename, blob)
+      zip.file(uniqueEntryName(filename, usedNames), blob)
       setProgress(t('dsp.export'), ((i + 1) / total) * 100)
     }
 

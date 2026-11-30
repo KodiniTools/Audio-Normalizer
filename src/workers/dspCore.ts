@@ -12,7 +12,7 @@
 
 import type { DspOp, DspParams } from '../types'
 import { computeEnvelope } from '../utils/waveform'
-import { gatedLoudness, lufsToPower, meanOf, powerToLufs } from '../utils/loudnessMath'
+import { gatedLoudness, lufsToPower, meanOf, powerToLufs, LUFS_FLOOR } from '../utils/loudnessMath'
 
 export interface DspOutput {
   peak: number
@@ -292,7 +292,8 @@ const finalize = (channels: Float32Array[]): DspOutput => ({
 // ── Operations ───────────────────────────────────────────────────────────────
 
 const rmsScale = (channels: Float32Array[], fs: number, params: DspParams): DspOutput => {
-  const currentRms = calcWindowedRMS(channels, fs)
+  const currentRms =
+    params.rmsMeasure === 'overall' ? calcRMS(channels) : calcWindowedRMS(channels, fs)
   if (currentRms < 1e-6) throw new Error('silent')
   const rawGain = (params.targetRms ?? 0.5) / currentRms
   const gain = Math.min(rawGain, params.maxRmsGain ?? 10)
@@ -303,6 +304,11 @@ const rmsScale = (channels: Float32Array[], fs: number, params: DspParams): DspO
 
 const ebur128 = (channels: Float32Array[], fs: number, params: DspParams): DspOutput => {
   const currentLufs = measureLoudnessR128(channels, fs)
+  // Nothing passes the -70 LUFS gate: there is no programme to normalize, only
+  // noise that would be raised by up to 50+ dB.
+  if (!Number.isFinite(currentLufs) || currentLufs <= LUFS_FLOOR) {
+    throw new Error('silent')
+  }
   const gain = Math.pow(10, ((params.targetLufs ?? -23) - currentLufs) / 20)
   applyGain(channels, gain)
   limitTruePeak(channels, params.targetDbtp ?? -1)

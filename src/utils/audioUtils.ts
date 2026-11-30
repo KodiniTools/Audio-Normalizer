@@ -44,6 +44,19 @@ export const calculatePeak = (buffer: AudioBuffer): number => {
 
 export const dbToRms = (db: number): number => Math.pow(10, db / 20)
 
+// Accepted ranges for the RMS (linear) and dB (RMS in dBFS) target fields.
+// Empty fields arrive as '' from v-model.number and are rejected as well.
+export const RMS_MIN = 0.01
+export const RMS_MAX = 1
+export const DB_MIN = -60
+export const DB_MAX = 0
+
+const inRange = (v: unknown, min: number, max: number): v is number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
+
+export const isValidRms = (v: unknown): v is number => inRange(v, RMS_MIN, RMS_MAX)
+export const isValidDb = (v: unknown): v is number => inRange(v, DB_MIN, DB_MAX)
+
 export const bufferToWave = (abuffer: AudioBuffer, offset: number, len: number): Blob => {
   const numOfChan = abuffer.numberOfChannels
   const length = len * numOfChan * 2 + 44

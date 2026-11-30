@@ -105,7 +105,7 @@
 
   const features = [
     { icon: '📊', type: 'success', titleKey: 'feature1-title', descKey: 'feature1-desc' },
-    { icon: '🔇', type: 'primary', titleKey: 'feature2-title', descKey: 'feature2-desc' },
+    { icon: '💿', type: 'primary', titleKey: 'feature2-title', descKey: 'feature2-desc' },
     { icon: '⚡', type: 'warning', titleKey: 'feature3-title', descKey: 'feature3-desc' },
     { icon: '📋', type: 'success', titleKey: 'feature4-title', descKey: 'feature4-desc' },
     { icon: '💾', type: 'primary', titleKey: 'feature5-title', descKey: 'feature5-desc' },

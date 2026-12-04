@@ -32,6 +32,7 @@ function localizedIndexHtml() {
           source: localizeHtml(html, {
             lang: 'en',
             title: seo.title.en,
+            h1: seo.h1.en,
             description: seo.description.en,
             canonical: `${url}?lang=en`,
             alternates: { de: url, en: `${url}?lang=en`, 'x-default': url },
@@ -49,6 +50,7 @@ function localizedIndexHtml() {
           source: localizeHtml(html, {
             lang: 'de',
             title: seo.title.de,
+            h1: seo.h1.de,
             description: seo.description.de,
             canonical: url,
             alternates: { de: url, en: `${url}?lang=en`, 'x-default': url },

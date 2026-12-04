@@ -13,6 +13,11 @@ export interface LocalizedHead {
   /** Absolute kanonische URL dieser Sprachfassung. */
   canonical: string
   /**
+   * Optional: H1 der Seite. Sie steht dann schon im HTML (in `<div id="app">`), bevor die
+   * App startet; Vue ersetzt sie beim Mount. Ohne Angabe bleibt der Body unverändert.
+   */
+  h1?: string
+  /**
    * Optional: neue Ziele für vorhandene hreflang-Links (Schlüssel = hreflang-Wert).
    * Für Unterseiten nötig, weil die Vorlage auf die Startseite zeigt.
    */
@@ -70,7 +75,8 @@ const metaTag = (name: string): RegExp =>
 /**
  * Liefert `html` mit dem Head für `head.lang`. Pflicht: `<html lang>`, `<title>`,
  * meta description und canonical. og:* und twitter:title/description werden angepasst,
- * wenn vorhanden. hreflang-Links ändern sich nur über `head.alternates`, der Body nie.
+ * wenn vorhanden. hreflang-Links ändern sich nur über `head.alternates`. Der Body bleibt
+ * unverändert, außer der H1 im App-Container (`head.h1`).
  */
 export function localizeHtml(html: string, head: LocalizedHead): string {
   // Nur bis </head> bearbeiten: <title> in einem SVG im Body darf nicht getroffen werden.
@@ -128,5 +134,22 @@ export function localizeHtml(html: string, head: LocalizedHead): string {
       `link hreflang="${hreflang}"`,
     )
   }
-  return out + rest
+  return head.h1 === undefined ? out + rest : out + setAppH1(rest, head.h1)
+}
+
+/** App-Container, leer oder mit der statischen H1 (so liefert index.html ihn aus). */
+const APP_CONTAINER = /<div id="app">(?:<h1>[^<]*<\/h1>)?<\/div>/g
+
+/**
+ * Setzt die statische H1 in `<div id="app">`. Bricht ab, wenn der Container fehlt, doppelt
+ * vorkommt oder schon anderen Inhalt hat (dann würde Vue ihn nicht sauber ersetzen).
+ */
+function setAppH1(body: string, h1: string): string {
+  const matches = body.match(APP_CONTAINER) ?? []
+  if (matches.length !== 1) {
+    throw new Error(
+      `localizeHtml: <div id="app"> kommt ${matches.length}× leer vor, erwartet genau 1×`,
+    )
+  }
+  return body.replace(APP_CONTAINER, () => `<div id="app"><h1>${escapeHtml(h1)}</h1></div>`)
 }

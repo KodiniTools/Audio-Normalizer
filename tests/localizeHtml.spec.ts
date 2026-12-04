@@ -159,3 +159,48 @@ test('alternates: unbekannter hreflang-Wert bricht ab', () => {
     /hreflang="fr"/,
   )
 })
+
+const h1Of = (source: string) => pick(source, /<div id="app"><h1>([^<]*)<\/h1><\/div>/)
+
+test('H1 steht je Sprache und Seite schon im HTML, Vue ersetzt sie beim Start', () => {
+  // Quelldatei = deutsche Startseite
+  assert.equal(h1Of(html), ROUTE_SEO.landing.h1.de)
+  for (const [files, language] of [
+    [EN_PAGES, 'en'],
+    [DE_PAGES, 'de'],
+  ] as const) {
+    for (const { file, route } of files) {
+      const seo = ROUTE_SEO[route]
+      const page = localizeHtml(html, {
+        lang: language,
+        title: seo.title[language],
+        description: seo.description[language],
+        canonical: `${SITE_ORIGIN}${seo.canonicalPath}`,
+        h1: seo.h1[language],
+      })
+      assert.equal(h1Of(page), seo.h1[language], file)
+      assert.equal((page.match(/<h1/g) ?? []).length, 1, file)
+    }
+  }
+})
+
+test('Container mit fremdem Inhalt oder ohne #app bricht ab', () => {
+  const page = (body: string) =>
+    `<html lang="de"><head><title>T</title><meta name="description" content="D">` +
+    `<link rel="canonical" href="${DE_URL}"></head><body>${body}</body></html>`
+  const head = { lang: 'en', title: 'T', description: 'D', canonical: EN_URL, h1: 'H' }
+  assert.ok(
+    localizeHtml(page('<div id="app"></div>'), head).includes('<div id="app"><h1>H</h1></div>'),
+  )
+  assert.throws(() => localizeHtml(page('<div id="app"><p>x</p></div>'), head), /id="app"/)
+  assert.throws(() => localizeHtml(page(''), head), /id="app"/)
+})
+
+test('alle Titel halten höchstens 65 Zeichen (wie im HTML, & als &amp;)', () => {
+  for (const [route, seo] of Object.entries(ROUTE_SEO)) {
+    for (const language of ['de', 'en'] as const) {
+      const length = escapeHtml(seo.title[language]).length
+      assert.ok(length <= 65, `${route}/${language}: ${length} Zeichen`)
+    }
+  }
+})

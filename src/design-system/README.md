@@ -59,3 +59,8 @@ das Grundlayout aus Etappe 1 (`src/assets/kodini-layout-stage1.css`): Es darf di
 festgelegten Blau-Cyan- und Flächenverläufe sowie die flexible Hero-Schriftgröße nutzen. Zweite Ausnahme:
 Primär-Buttons tragen `--ds-accent-fill-grad` (Hover `--ds-accent-fill-grad-hover`), den dreistufigen
 dunkelgoldenen Verlauf der KodiniTools-Startseite; der Verlauf steht nur in der Token-Datei.
+Dritte Ausnahme: die Konsole der App-Ansicht (`src/assets/kodini-console-stage5.css`, Look des
+MP3 Konverters). Sie bleibt in beiden Themes dunkel und nutzt nur die `--ds-console-*`-Tokens
+(Flächen-, Button- und Display-Verläufe, `--ds-console-shadow`, `--ds-console-inset`) sowie
+`--ds-radius-xl` (24 px). Jede Regel der Datei ist auf `.audio-app.console-look` begrenzt;
+`tests/design-system/tokens-v2.spec.ts` prüft Konsolentext, Gold und Fokus gegen jede Verlaufsstufe (AA).

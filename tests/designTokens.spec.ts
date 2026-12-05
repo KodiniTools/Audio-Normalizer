@@ -77,6 +77,9 @@ const show = (d: { file: string; property: string; value: string }) =>
 /** Lokale Hilfsvariablen von Komponenten (Statusfarbe des Toasts, Fortschritt des Players). */
 const LOCAL_VARS = new Set(['--toast-accent', '--pb-progress'])
 const LAYOUT_FILE = join('src', 'assets', 'kodini-layout-stage1.css')
+/** Konsole der App-Ansicht (Look des MP3 Konverters): eigene Schatten und der Radius xl. */
+const CONSOLE_FILE = join('src', 'assets', 'kodini-console-stage5.css')
+const CONSOLE_SHADOWS = new Set(['var(--ds-console-shadow)', 'var(--ds-console-inset)'])
 /** Lokale Layout-Hilfsvariablen der Etappe-1-Datei (Breite, Seitenabstand). */
 const LAYOUT_VARS = new Set(['--normalizer-layout-width', '--normalizer-gutter'])
 const LAYOUT_GRADIENTS = new Set([
@@ -157,7 +160,10 @@ describe('Farben und Effekte', () => {
       'none',
     ])
     const offenders = declarations.filter(
-      (d) => d.property === 'box-shadow' && !allowed.has(d.value),
+      (d) =>
+        d.property === 'box-shadow' &&
+        !allowed.has(d.value) &&
+        !(d.file === CONSOLE_FILE && CONSOLE_SHADOWS.has(d.value)),
     )
     expect(offenders.map(show)).toEqual([])
   })
@@ -198,12 +204,48 @@ describe('Farben und Effekte', () => {
   })
 })
 
+/** Selektorliste an Kommas außerhalb von Klammern trennen (:is(a, b) bleibt ganz). */
+function topLevelParts(selector: string): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let current = ''
+  for (const char of selector) {
+    if (char === '(') depth++
+    if (char === ')') depth--
+    if (char === ',' && depth === 0) {
+      parts.push(current)
+      current = ''
+    } else current += char
+  }
+  return [...parts, current]
+}
+
+describe('Konsole der App-Ansicht', () => {
+  it('begrenzt jede Regel auf .audio-app.console-look', () => {
+    const offenders = rules.filter(
+      (r) =>
+        r.file === CONSOLE_FILE &&
+        !r.selector.startsWith('@') &&
+        !topLevelParts(r.selector).every((part) => part.includes('.audio-app.console-look')),
+    )
+    expect(offenders.map((r) => r.selector)).toEqual([])
+  })
+
+  it('nutzt --ds-console-*-Tokens nur in der Konsolen-Datei', () => {
+    const offenders = declarations.filter(
+      (d) => d.value.includes('var(--ds-console-') && d.file !== CONSOLE_FILE,
+    )
+    expect(offenders.map(show)).toEqual([])
+  })
+})
+
 describe('Form, Motion, Typografie', () => {
   it('nutzen nur die Token-Radien (plus 50 % für Kreise)', () => {
     const offenders = declarations.filter(
       (d) =>
         d.property === 'border-radius' &&
-        !/^(?:var\(--ds-radius-(?:sm|md|lg|full)\)|50%|0)$/.test(d.value),
+        !/^(?:var\(--ds-radius-(?:sm|md|lg|full)\)|50%|0)$/.test(d.value) &&
+        !(d.file === CONSOLE_FILE && d.value === 'var(--ds-radius-xl)'),
     )
     expect(offenders.map(show)).toEqual([])
   })

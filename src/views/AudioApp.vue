@@ -1,17 +1,27 @@
 <template>
-  <div class="audio-app">
-    <div class="app-header">
-      <router-link to="/" class="back-link">← {{ t('nav.backToHome') }}</router-link>
+  <!-- App-Ansicht im Konsolen-Look des MP3 Konverters: links die dunkle Konsole
+       (Eingang, Zielwerte, Presets, Werkzeuge), rechts Aktionen und Weiterleitung,
+       darunter die Playliste über die volle Breite. -->
+  <div class="audio-app console-look">
+    <header class="app-header">
       <div class="header-titles">
-        <h1 class="app-title">{{ t('app.title') }}</h1>
+        <h1 class="app-title">
+          <span class="app-title-lead">{{ titleParts.first }}</span>
+          <template v-if="titleParts.rest">
+            {{ ' ' }}<span class="app-title-accent">{{ titleParts.rest }}</span>
+          </template>
+        </h1>
         <p class="app-subtitle">{{ t('app.subtitle') }}</p>
       </div>
-      <div class="header-controls-slot">
-        <HeaderControls />
+      <div class="header-actions">
+        <router-link to="/" class="back-link">← {{ t('nav.backToHome') }}</router-link>
+        <div class="header-controls-slot">
+          <HeaderControls />
+        </div>
       </div>
-    </div>
+    </header>
 
-    <section class="app-section">
+    <main class="app-section">
       <div class="container">
         <div class="app-container">
           <!-- Shared files banner -->
@@ -20,32 +30,58 @@
             <span>{{ sharedBanner.message }}</span>
           </div>
 
-          <!-- Upload / drop zone -->
-          <AppDropZone />
+          <div class="workbench">
+            <!-- Konsole: Eingang und Bearbeitung -->
+            <section class="console" :aria-label="t('app.consoleLabel')">
+              <div class="console-screen">
+                <div class="console-screen-head">
+                  <span class="console-screen-label" aria-hidden="true">{{
+                    t('app.consoleInput')
+                  }}</span>
+                  <h2 class="console-screen-title">{{ t('app.consoleUpload') }}</h2>
+                  <span class="console-screen-meta">{{ t('app.consoleFormats') }}</span>
+                </div>
+                <AppDropZone />
+              </div>
 
-          <!-- Toolbar: export / delete / reset -->
-          <AppToolbar />
+              <!-- Global normalisation controls -->
+              <NormalizationControls />
 
-          <!-- Send-to panel -->
-          <SendToPanel />
+              <!-- Preset selector -->
+              <PresetSelector
+                :disabled="isProcessing || audioFiles.length === 0"
+                @apply="store.applyPreset"
+              />
 
-          <!-- Global normalisation controls -->
-          <NormalizationControls />
+              <!-- Effects strip -->
+              <EffectsStrip />
+            </section>
 
-          <!-- Preset selector -->
-          <PresetSelector
-            :disabled="isProcessing || audioFiles.length === 0"
-            @apply="store.applyPreset"
-          />
+            <!-- Seitenspalte: Aktionen und Weiterleitung -->
+            <aside class="side">
+              <section class="side-panel" aria-labelledby="side-actions-heading">
+                <h2 id="side-actions-heading" class="side-heading">
+                  {{ t('app.actionsHeading') }}
+                </h2>
+                <!-- Toolbar: export / delete / reset -->
+                <AppToolbar />
+              </section>
 
-          <!-- Effects strip -->
-          <EffectsStrip />
+              <section class="side-panel" :aria-label="t('app.sendTo')">
+                <!-- Send-to panel -->
+                <SendToPanel />
+              </section>
+            </aside>
+          </div>
 
           <!-- Interactive playlist + player bar -->
-          <PlaylistPanel />
+          <section class="playlist-panel" aria-labelledby="playlist-heading">
+            <h2 id="playlist-heading" class="side-heading">{{ t('app.playlistHeading') }}</h2>
+            <PlaylistPanel />
+          </section>
         </div>
       </div>
-    </section>
+    </main>
 
     <!-- Subtle toast notifications — every action reports its outcome here -->
     <ToastStack />
@@ -56,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useRoute, useRouter } from 'vue-router'
   import { CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-vue-next'
@@ -74,9 +111,11 @@
   import PlaylistPanel from '../components/PlaylistPanel.vue'
   import LoadingOverlay from '../components/LoadingOverlay.vue'
   import ToastStack from '../components/ToastStack.vue'
+  import { splitHeroTitle } from '../utils/heroTitle'
   import '../assets/audio-app.css'
   import '../assets/kodini-controls-stage3.css'
   import '../assets/kodini-workspace-stage4.css'
+  import '../assets/kodini-console-stage5.css'
 
   const { t } = useI18n()
   const route = useRoute()
@@ -92,6 +131,9 @@
 
   // Closing or reloading the tab would discard the loaded files and history.
   useLeaveWarning(() => audioFiles.value.length > 0)
+
+  /** Titel zweifarbig wie im MP3 Konverter: erstes Wort Gold, Rest Blau. */
+  const titleParts = computed(() => splitHeroTitle(t('app.title')))
 
   const statusIcons = {
     success: CheckCircle,

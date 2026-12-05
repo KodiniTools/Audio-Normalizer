@@ -201,6 +201,36 @@
         "$value": "#8c6a33",
         "$description": "Konsole: Rahmen bei Hover",
         "$extensions": { "css": "--ds-console-hover" }
+      },
+      "consoleSuccess": {
+        "$type": "color",
+        "$value": "#66d692",
+        "$description": "Konsole: Erfolgsstatus als Text (Abzeichen im Player)",
+        "$extensions": { "css": "--ds-console-success" }
+      },
+      "consoleRail": {
+        "$type": "color",
+        "$value": "#101318",
+        "$description": "Konsole: dunkle Schiene der Regler im Player",
+        "$extensions": { "css": "--ds-console-rail" }
+      },
+      "consoleRailFill": {
+        "$type": "color",
+        "$value": "#2f8ae8",
+        "$description": "Konsole: gefüllter Teil der Regler (blau)",
+        "$extensions": { "css": "--ds-console-rail-fill" }
+      },
+      "consoleKnobBorder": {
+        "$type": "color",
+        "$value": "#7a5218",
+        "$description": "Konsole: Rahmen der Goldknöpfe",
+        "$extensions": { "css": "--ds-console-knob-border" }
+      },
+      "consoleOnKnob": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Konsole: Icon auf dem Goldknopf",
+        "$extensions": { "css": "--ds-console-on-knob" }
       }
     },
     "light": {
@@ -396,6 +426,36 @@
         "$value": "#8c6a33",
         "$description": "Konsole: Rahmen bei Hover",
         "$extensions": { "css": "--ds-console-hover" }
+      },
+      "consoleSuccess": {
+        "$type": "color",
+        "$value": "#66d692",
+        "$description": "Konsole: Erfolgsstatus als Text (Abzeichen im Player)",
+        "$extensions": { "css": "--ds-console-success" }
+      },
+      "consoleRail": {
+        "$type": "color",
+        "$value": "#101318",
+        "$description": "Konsole: dunkle Schiene der Regler im Player",
+        "$extensions": { "css": "--ds-console-rail" }
+      },
+      "consoleRailFill": {
+        "$type": "color",
+        "$value": "#2f8ae8",
+        "$description": "Konsole: gefüllter Teil der Regler (blau)",
+        "$extensions": { "css": "--ds-console-rail-fill" }
+      },
+      "consoleKnobBorder": {
+        "$type": "color",
+        "$value": "#7a5218",
+        "$description": "Konsole: Rahmen der Goldknöpfe",
+        "$extensions": { "css": "--ds-console-knob-border" }
+      },
+      "consoleOnKnob": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Konsole: Icon auf dem Goldknopf",
+        "$extensions": { "css": "--ds-console-on-knob" }
       }
     }
   },
@@ -467,6 +527,12 @@
         "$value": "0 30px 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
         "$description": "Konsole: Schlagschatten und Lichtkante",
         "$extensions": { "css": "--ds-console-shadow" }
+      },
+      "consoleKnob": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%)",
+        "$description": "Konsole: Goldknopf (Play im Player)",
+        "$extensions": { "css": "--ds-console-knob" }
       }
     },
     "light": {
@@ -535,6 +601,12 @@
         "$value": "0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
         "$description": "Konsole: Schlagschatten und Lichtkante",
         "$extensions": { "css": "--ds-console-shadow" }
+      },
+      "consoleKnob": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%)",
+        "$description": "Konsole: Goldknopf (Play im Player)",
+        "$extensions": { "css": "--ds-console-knob" }
       }
     }
   },

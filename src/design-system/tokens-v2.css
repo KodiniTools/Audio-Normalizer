@@ -73,6 +73,12 @@
   --ds-console-danger: #fca5a5;
   --ds-console-focus: #69dce8;
   --ds-console-hover: #8c6a33;
+  --ds-console-success: #66d692;
+  --ds-console-rail: #101318;
+  --ds-console-rail-fill: #2f8ae8;
+  --ds-console-knob-border: #7a5218;
+  --ds-console-on-knob: #2a1a04;
+  --ds-console-knob: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
   --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
   --ds-console-screen: linear-gradient(180deg, #34363c, #26282d);
   --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
@@ -200,6 +206,12 @@
   --ds-console-danger: #fca5a5;
   --ds-console-focus: #69dce8;
   --ds-console-hover: #8c6a33;
+  --ds-console-success: #66d692;
+  --ds-console-rail: #101318;
+  --ds-console-rail-fill: #2f8ae8;
+  --ds-console-knob-border: #7a5218;
+  --ds-console-on-knob: #2a1a04;
+  --ds-console-knob: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
   --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
   --ds-console-screen: linear-gradient(180deg, #34363c, #26282d);
   --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
@@ -261,6 +273,12 @@
   --ds-console-danger: #fca5a5;
   --ds-console-focus: #69dce8;
   --ds-console-hover: #8c6a33;
+  --ds-console-success: #66d692;
+  --ds-console-rail: #101318;
+  --ds-console-rail-fill: #2f8ae8;
+  --ds-console-knob-border: #7a5218;
+  --ds-console-on-knob: #2a1a04;
+  --ds-console-knob: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
   --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
   --ds-console-screen: linear-gradient(180deg, #34363c, #26282d);
   --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);

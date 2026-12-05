@@ -395,6 +395,109 @@
   color: var(--ds-text-2);
 }
 
+/* ---------- Player-Leiste: dunkel wie im MP3 Konverter ---------- */
+#app .audio-app.console-look .player-bar {
+  border: var(--ds-border-width) solid var(--ds-console-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-console-bg);
+  box-shadow: var(--ds-console-shadow);
+  color: var(--ds-console-text);
+  color-scheme: dark;
+}
+
+#app .audio-app.console-look .player-bar :focus-visible {
+  outline: 2px solid var(--ds-console-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+#app .audio-app.console-look .player-bar :is(.pb-track-name, .player-bar--empty .pb-track-name) {
+  color: var(--ds-console-text);
+}
+
+#app .audio-app.console-look .player-bar :is(.pb-track-sub, .pb-time) {
+  color: var(--ds-console-muted);
+}
+
+#app .audio-app.console-look .player-bar .pb-badge {
+  background: var(--ds-console-lcd);
+  color: var(--ds-console-success);
+}
+
+#app .audio-app.console-look .player-bar :is(.pb-cover, .pb-btn, .pb-icon-btn) {
+  border: var(--ds-border-width) solid var(--ds-console-control-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-console-btn);
+  color: var(--ds-console-text);
+  box-shadow: var(--ds-console-inset);
+}
+
+#app .audio-app.console-look .player-bar .pb-cover {
+  color: var(--ds-console-gold);
+}
+
+#app .audio-app.console-look .player-bar :is(.pb-btn, .pb-icon-btn):hover:not(:disabled) {
+  border-color: var(--ds-console-hover);
+  background: var(--ds-console-btn-hover);
+  color: var(--ds-console-text);
+}
+
+#app .audio-app.console-look .player-bar .pb-icon-btn--active,
+#app .audio-app.console-look .player-bar .pb-icon-btn--active:hover:not(:disabled) {
+  border-color: var(--ds-console-gold);
+  color: var(--ds-console-gold);
+}
+
+/* Play als goldener Reglerknopf mit dunklem Icon */
+#app .audio-app.console-look .player-bar .pb-btn--play,
+#app .audio-app.console-look .player-bar .pb-btn--play:hover:not(:disabled) {
+  border-color: var(--ds-console-knob-border);
+  background: var(--ds-console-knob);
+  color: var(--ds-console-on-knob);
+}
+
+#app .audio-app.console-look .player-bar :is(.pb-btn, .pb-icon-btn, .pb-range):disabled {
+  opacity: 0.5;
+}
+
+/* Regler: dunkle Schiene, blauer Fortschritt, goldener Daumen */
+#app .audio-app.console-look .player-bar .pb-range {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--ds-console-rail-fill) 0 var(--pb-progress, 0%),
+    var(--ds-console-rail) var(--pb-progress, 0%)
+  );
+}
+
+#app .audio-app.console-look .player-bar .pb-range::-webkit-slider-thumb {
+  width: 22px;
+  height: 12px;
+  border: var(--ds-border-width) solid var(--ds-console-knob-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-console-knob);
+}
+
+#app .audio-app.console-look .player-bar .pb-range::-moz-range-thumb {
+  width: 22px;
+  height: 12px;
+  border: var(--ds-border-width) solid var(--ds-console-knob-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-console-knob);
+}
+
+@media (pointer: coarse) {
+  #app .audio-app.console-look .player-bar .pb-range::-webkit-slider-thumb {
+    width: 28px;
+    height: 18px;
+  }
+
+  #app .audio-app.console-look .player-bar .pb-range::-moz-range-thumb {
+    width: 28px;
+    height: 18px;
+  }
+}
+
 /* ---------- Responsiv ---------- */
 @media (max-width: 900px) {
   #app .audio-app.console-look .workbench {

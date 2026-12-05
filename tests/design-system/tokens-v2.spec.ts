@@ -167,7 +167,9 @@ describe('Konsole der App-Ansicht (WCAG AA)', () => {
       colors.consoleLcd,
     ]
     expect(surfaces.length).toBeGreaterThanOrEqual(9)
-    const failures = (['consoleText', 'consoleMuted', 'consoleGold', 'consoleDanger'] as const)
+    const failures = (
+      ['consoleText', 'consoleMuted', 'consoleGold', 'consoleDanger', 'consoleSuccess'] as const
+    )
       .flatMap((text) =>
         surfaces.map((surface) => [text, surface, contrastRatio(colors[text], surface)] as const),
       )
@@ -185,6 +187,26 @@ describe('Konsole der App-Ansicht (WCAG AA)', () => {
       expect(contrastRatio(colors.consoleFocus, surface)).toBeGreaterThanOrEqual(3)
     }
   })
+})
+
+describe('Player der Konsole (WCAG 1.4.11, 3:1)', () => {
+  it.each(['dark', 'light'] as const)('%s: Icon auf jeder Stufe des Goldknopfs', (theme) => {
+    const colors = themeColorsV2(theme)
+    const block = theme === 'dark' ? rootBlock : lightBlock
+    const stops = block['--ds-console-knob']?.match(/#[0-9a-f]{6}/gi) ?? []
+    expect(stops).toHaveLength(4)
+    for (const stop of stops) {
+      expect(contrastRatio(colors.consoleOnKnob, stop)).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it.each(['dark', 'light'] as const)(
+    '%s: blauer Fortschritt hebt sich von der Schiene ab',
+    (theme) => {
+      const colors = themeColorsV2(theme)
+      expect(contrastRatio(colors.consoleRailFill, colors.consoleRail)).toBeGreaterThanOrEqual(3)
+    },
+  )
 })
 
 describe('tokens-v2.ts', () => {

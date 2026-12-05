@@ -150,6 +150,65 @@ describe('Kontrast (WCAG AA, mindestens 4.5:1)', () => {
   })
 })
 
+describe('Konsole der App-Ansicht (WCAG AA)', () => {
+  const stops = (block: Record<string, string>, name: string) =>
+    block[name]?.match(/#[0-9a-f]{6}/gi) ?? []
+
+  it.each([
+    ['dark', 'dark', rootBlock],
+    ['light', 'light', lightBlock],
+  ] as const)('%s: Konsolentext auf allen Konsolenflächen', (_name, theme, block) => {
+    const colors = themeColorsV2(theme)
+    const surfaces = [
+      ...stops(block, '--ds-console-bg'),
+      ...stops(block, '--ds-console-screen'),
+      ...stops(block, '--ds-console-btn'),
+      ...stops(block, '--ds-console-btn-hover'),
+      colors.consoleLcd,
+    ]
+    expect(surfaces.length).toBeGreaterThanOrEqual(9)
+    const failures = (
+      ['consoleText', 'consoleMuted', 'consoleGold', 'consoleDanger', 'consoleSuccess'] as const
+    )
+      .flatMap((text) =>
+        surfaces.map((surface) => [text, surface, contrastRatio(colors[text], surface)] as const),
+      )
+      .filter(([, , ratio]) => ratio < AA)
+      .map(([text, surface, ratio]) => `${text} auf ${surface}: ${ratio.toFixed(2)}`)
+    expect(failures).toEqual([])
+  })
+
+  it.each([
+    ['dark', rootBlock],
+    ['light', lightBlock],
+  ] as const)('%s: Fokusrahmen hebt sich von der Konsole ab (3:1)', (theme, block) => {
+    const colors = themeColorsV2(theme)
+    for (const surface of [...stops(block, '--ds-console-bg'), colors.consoleLcd]) {
+      expect(contrastRatio(colors.consoleFocus, surface)).toBeGreaterThanOrEqual(3)
+    }
+  })
+})
+
+describe('Player der Konsole (WCAG 1.4.11, 3:1)', () => {
+  it.each(['dark', 'light'] as const)('%s: Icon auf jeder Stufe des Goldknopfs', (theme) => {
+    const colors = themeColorsV2(theme)
+    const block = theme === 'dark' ? rootBlock : lightBlock
+    const stops = block['--ds-console-knob']?.match(/#[0-9a-f]{6}/gi) ?? []
+    expect(stops).toHaveLength(4)
+    for (const stop of stops) {
+      expect(contrastRatio(colors.consoleOnKnob, stop)).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it.each(['dark', 'light'] as const)(
+    '%s: blauer Fortschritt hebt sich von der Schiene ab',
+    (theme) => {
+      const colors = themeColorsV2(theme)
+      expect(contrastRatio(colors.consoleRailFill, colors.consoleRail)).toBeGreaterThanOrEqual(3)
+    },
+  )
+})
+
 describe('tokens-v2.ts', () => {
   it('liefert Farbwerte, Variablennamen und var()-Ausdrücke', () => {
     expect(colorTokenV2('dark', 'accent')).toBe('#d4a257')

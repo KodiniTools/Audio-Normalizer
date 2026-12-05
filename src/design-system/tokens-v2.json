@@ -141,6 +141,96 @@
         "$value": "#48a0d8",
         "$description": "Restlicher Hero-Titel, „Normalizer“ (helleres Logo-Blau)",
         "$extensions": { "css": "--ds-hero-title-blue" }
+      },
+      "consoleText": {
+        "$type": "color",
+        "$value": "#eef1f5",
+        "$description": "Konsole (App-Ansicht, in beiden Themes dunkel): Text",
+        "$extensions": { "css": "--ds-console-text" }
+      },
+      "consoleMuted": {
+        "$type": "color",
+        "$value": "#b4bcc8",
+        "$description": "Konsole: Labels, Meta",
+        "$extensions": { "css": "--ds-console-muted" }
+      },
+      "consoleGold": {
+        "$type": "color",
+        "$value": "#e9c27c",
+        "$description": "Konsole: Gold für Akzenttext und aktive Rahmen",
+        "$extensions": { "css": "--ds-console-gold" }
+      },
+      "consoleBorder": {
+        "$type": "color",
+        "$value": "#3b4658",
+        "$description": "Konsole: Außenrahmen",
+        "$extensions": { "css": "--ds-console-border" }
+      },
+      "consoleControlBorder": {
+        "$type": "color",
+        "$value": "#5a5f69",
+        "$description": "Konsole: Rahmen von Buttons und Feldern",
+        "$extensions": { "css": "--ds-console-control-border" }
+      },
+      "consoleLcd": {
+        "$type": "color",
+        "$value": "#151a22",
+        "$description": "Konsole: Display und Eingabefelder",
+        "$extensions": { "css": "--ds-console-lcd" }
+      },
+      "consoleLcdLine": {
+        "$type": "color",
+        "$value": "#0c0f14",
+        "$description": "Konsole: Rahmen des Displays",
+        "$extensions": { "css": "--ds-console-lcd-line" }
+      },
+      "consoleDanger": {
+        "$type": "color",
+        "$value": "#fca5a5",
+        "$description": "Konsole: destruktive Aktion als Text",
+        "$extensions": { "css": "--ds-console-danger" }
+      },
+      "consoleFocus": {
+        "$type": "color",
+        "$value": "#69dce8",
+        "$description": "Konsole: Fokusrahmen",
+        "$extensions": { "css": "--ds-console-focus" }
+      },
+      "consoleHover": {
+        "$type": "color",
+        "$value": "#8c6a33",
+        "$description": "Konsole: Rahmen bei Hover",
+        "$extensions": { "css": "--ds-console-hover" }
+      },
+      "consoleSuccess": {
+        "$type": "color",
+        "$value": "#66d692",
+        "$description": "Konsole: Erfolgsstatus als Text (Abzeichen im Player)",
+        "$extensions": { "css": "--ds-console-success" }
+      },
+      "consoleRail": {
+        "$type": "color",
+        "$value": "#101318",
+        "$description": "Konsole: dunkle Schiene der Regler im Player",
+        "$extensions": { "css": "--ds-console-rail" }
+      },
+      "consoleRailFill": {
+        "$type": "color",
+        "$value": "#2f8ae8",
+        "$description": "Konsole: gefüllter Teil der Regler (blau)",
+        "$extensions": { "css": "--ds-console-rail-fill" }
+      },
+      "consoleKnobBorder": {
+        "$type": "color",
+        "$value": "#7a5218",
+        "$description": "Konsole: Rahmen der Goldknöpfe",
+        "$extensions": { "css": "--ds-console-knob-border" }
+      },
+      "consoleOnKnob": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Konsole: Icon auf dem Goldknopf",
+        "$extensions": { "css": "--ds-console-on-knob" }
       }
     },
     "light": {
@@ -276,6 +366,96 @@
         "$type": "color",
         "$value": "#0058a0",
         "$extensions": { "css": "--ds-hero-title-blue" }
+      },
+      "consoleText": {
+        "$type": "color",
+        "$value": "#eef1f5",
+        "$description": "Konsole (App-Ansicht, in beiden Themes dunkel): Text",
+        "$extensions": { "css": "--ds-console-text" }
+      },
+      "consoleMuted": {
+        "$type": "color",
+        "$value": "#b4bcc8",
+        "$description": "Konsole: Labels, Meta",
+        "$extensions": { "css": "--ds-console-muted" }
+      },
+      "consoleGold": {
+        "$type": "color",
+        "$value": "#e9c27c",
+        "$description": "Konsole: Gold für Akzenttext und aktive Rahmen",
+        "$extensions": { "css": "--ds-console-gold" }
+      },
+      "consoleBorder": {
+        "$type": "color",
+        "$value": "#3b4658",
+        "$description": "Konsole: Außenrahmen",
+        "$extensions": { "css": "--ds-console-border" }
+      },
+      "consoleControlBorder": {
+        "$type": "color",
+        "$value": "#5a5f69",
+        "$description": "Konsole: Rahmen von Buttons und Feldern",
+        "$extensions": { "css": "--ds-console-control-border" }
+      },
+      "consoleLcd": {
+        "$type": "color",
+        "$value": "#151a22",
+        "$description": "Konsole: Display und Eingabefelder",
+        "$extensions": { "css": "--ds-console-lcd" }
+      },
+      "consoleLcdLine": {
+        "$type": "color",
+        "$value": "#0c0f14",
+        "$description": "Konsole: Rahmen des Displays",
+        "$extensions": { "css": "--ds-console-lcd-line" }
+      },
+      "consoleDanger": {
+        "$type": "color",
+        "$value": "#fca5a5",
+        "$description": "Konsole: destruktive Aktion als Text",
+        "$extensions": { "css": "--ds-console-danger" }
+      },
+      "consoleFocus": {
+        "$type": "color",
+        "$value": "#69dce8",
+        "$description": "Konsole: Fokusrahmen",
+        "$extensions": { "css": "--ds-console-focus" }
+      },
+      "consoleHover": {
+        "$type": "color",
+        "$value": "#8c6a33",
+        "$description": "Konsole: Rahmen bei Hover",
+        "$extensions": { "css": "--ds-console-hover" }
+      },
+      "consoleSuccess": {
+        "$type": "color",
+        "$value": "#66d692",
+        "$description": "Konsole: Erfolgsstatus als Text (Abzeichen im Player)",
+        "$extensions": { "css": "--ds-console-success" }
+      },
+      "consoleRail": {
+        "$type": "color",
+        "$value": "#101318",
+        "$description": "Konsole: dunkle Schiene der Regler im Player",
+        "$extensions": { "css": "--ds-console-rail" }
+      },
+      "consoleRailFill": {
+        "$type": "color",
+        "$value": "#2f8ae8",
+        "$description": "Konsole: gefüllter Teil der Regler (blau)",
+        "$extensions": { "css": "--ds-console-rail-fill" }
+      },
+      "consoleKnobBorder": {
+        "$type": "color",
+        "$value": "#7a5218",
+        "$description": "Konsole: Rahmen der Goldknöpfe",
+        "$extensions": { "css": "--ds-console-knob-border" }
+      },
+      "consoleOnKnob": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Konsole: Icon auf dem Goldknopf",
+        "$extensions": { "css": "--ds-console-on-knob" }
       }
     }
   },
@@ -305,6 +485,54 @@
         "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
         "$description": "Primär-Button :hover",
         "$extensions": { "css": "--ds-accent-fill-grad-hover" }
+      },
+      "consoleBg": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #23262d, #16181d)",
+        "$description": "Konsole: Fläche",
+        "$extensions": { "css": "--ds-console-bg" }
+      },
+      "consoleScreen": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #34363c, #26282d)",
+        "$description": "Konsole: Bildschirmrahmen um das Display",
+        "$extensions": { "css": "--ds-console-screen" }
+      },
+      "consoleBtn": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #3c3f46, #2a2c31)",
+        "$description": "Konsole: Buttons",
+        "$extensions": { "css": "--ds-console-btn" }
+      },
+      "consoleBtnHover": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #474b53, #33363c)",
+        "$description": "Konsole: Buttons :hover",
+        "$extensions": { "css": "--ds-console-btn-hover" }
+      },
+      "consoleLcdGrid": {
+        "$type": "gradient",
+        "$value": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%)",
+        "$description": "Konsole: Raster des Displays",
+        "$extensions": { "css": "--ds-console-lcd-grid" }
+      },
+      "consoleInset": {
+        "$type": "shadow",
+        "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        "$description": "Konsole: Lichtkante oben (Buttons, Display)",
+        "$extensions": { "css": "--ds-console-inset" }
+      },
+      "consoleShadow": {
+        "$type": "shadow",
+        "$value": "0 30px 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        "$description": "Konsole: Schlagschatten und Lichtkante",
+        "$extensions": { "css": "--ds-console-shadow" }
+      },
+      "consoleKnob": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%)",
+        "$description": "Konsole: Goldknopf (Play im Player)",
+        "$extensions": { "css": "--ds-console-knob" }
       }
     },
     "light": {
@@ -331,6 +559,54 @@
         "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
         "$description": "Primär-Button :hover",
         "$extensions": { "css": "--ds-accent-fill-grad-hover" }
+      },
+      "consoleBg": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #23262d, #16181d)",
+        "$description": "Konsole: Fläche",
+        "$extensions": { "css": "--ds-console-bg" }
+      },
+      "consoleScreen": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #34363c, #26282d)",
+        "$description": "Konsole: Bildschirmrahmen um das Display",
+        "$extensions": { "css": "--ds-console-screen" }
+      },
+      "consoleBtn": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #3c3f46, #2a2c31)",
+        "$description": "Konsole: Buttons",
+        "$extensions": { "css": "--ds-console-btn" }
+      },
+      "consoleBtnHover": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #474b53, #33363c)",
+        "$description": "Konsole: Buttons :hover",
+        "$extensions": { "css": "--ds-console-btn-hover" }
+      },
+      "consoleLcdGrid": {
+        "$type": "gradient",
+        "$value": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%)",
+        "$description": "Konsole: Raster des Displays",
+        "$extensions": { "css": "--ds-console-lcd-grid" }
+      },
+      "consoleInset": {
+        "$type": "shadow",
+        "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        "$description": "Konsole: Lichtkante oben (Buttons, Display)",
+        "$extensions": { "css": "--ds-console-inset" }
+      },
+      "consoleShadow": {
+        "$type": "shadow",
+        "$value": "0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        "$description": "Konsole: Schlagschatten und Lichtkante",
+        "$extensions": { "css": "--ds-console-shadow" }
+      },
+      "consoleKnob": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%)",
+        "$description": "Konsole: Goldknopf (Play im Player)",
+        "$extensions": { "css": "--ds-console-knob" }
       }
     }
   },
@@ -464,6 +740,12 @@
       "$value": "999px",
       "$description": "Pills, Play-Button",
       "$extensions": { "css": "--ds-radius-full" }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Konsole und Seitenpanels der App-Ansicht",
+      "$extensions": { "css": "--ds-radius-xl" }
     }
   },
   "border": {

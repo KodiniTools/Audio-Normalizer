@@ -23,7 +23,9 @@
       style="display: none"
       @change="handleFiles"
     />
-    <Upload :size="20" class="drop-icon" />
+    <span class="drop-icon-wrap" aria-hidden="true">
+      <Upload :size="20" class="drop-icon" />
+    </span>
     <div class="drop-label-group">
       <span class="drop-label">{{ t('app.selectFiles') }}</span>
       <span class="drop-paste-hint">{{ t('app.pasteHint') }}</span>

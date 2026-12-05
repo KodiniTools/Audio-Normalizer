@@ -340,5 +340,11 @@
   "history.editFile": "“{name}” scaled to RMS {rms}",
   "history.batch": "{action} · {count} file(s)",
   "history.preset": "Preset “{preset}”",
-  "history.album": "Album · {action}"
+  "history.album": "Album · {action}",
+  "app.consoleLabel": "Control console",
+  "app.consoleInput": "Input",
+  "app.consoleUpload": "Upload files",
+  "app.consoleFormats": "MP3 · WAV · FLAC · OGG · M4A",
+  "app.actionsHeading": "Actions",
+  "app.playlistHeading": "Playlist"
 }

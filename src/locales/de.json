@@ -169,6 +169,8 @@
   "app.title": "Audio Normalisierung Pro",
   "app.subtitle": "Lokal, schnell und professionell",
   "app.selectFiles": "Dateien oder Ordner hier ablegen",
+  "app.cancelExport": "Abbrechen",
+  "app.cancelExportHint": "Export abbrechen. Die bearbeiteten Dateien bleiben unverändert.",
   "app.selectFilesBtn": "Dateien auswählen",
   "app.selectFolderBtn": "Ordner auswählen",
   "app.pasteHint": "Strg+V zum Einfügen aus Zwischenablage",

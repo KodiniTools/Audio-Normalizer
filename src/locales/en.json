@@ -169,6 +169,8 @@
   "app.title": "Audio Normalization Pro",
   "app.subtitle": "Local, fast and professional",
   "app.selectFiles": "Drop files or folders here",
+  "app.cancelExport": "Cancel",
+  "app.cancelExportHint": "Cancel export. Your edited files stay unchanged.",
   "app.selectFilesBtn": "Select Files",
   "app.selectFolderBtn": "Select Folder",
   "app.pasteHint": "Ctrl+V to paste from clipboard",

@@ -14,6 +14,50 @@ const { t } = useI18n()
 
 type ProgressCallback = ((pct: number) => void) | null
 
+/** Fehler, mit dem ein abgebrochener Export endet (wie fetch: DOMException 'AbortError'). */
+const abortError = (): DOMException => new DOMException('Export abgebrochen', 'AbortError')
+
+export const isAbortError = (error: unknown): boolean =>
+  (error as DOMException | null)?.name === 'AbortError'
+
+const throwIfAborted = (signal?: AbortSignal): void => {
+  if (signal?.aborted) throw abortError()
+}
+
+/**
+ * Lässt `promise` sofort mit AbortError scheitern, sobald `signal` abbricht.
+ * Die Arbeit dahinter (z. B. JSZip) läuft ggf. noch zu Ende, ihr Ergebnis wird aber
+ * verworfen; `onAbort` räumt auf, was sich stoppen lässt (Worker, Recorder).
+ */
+export const abortable = <T>(
+  promise: Promise<T>,
+  signal?: AbortSignal,
+  onAbort?: () => void,
+): Promise<T> => {
+  if (!signal) return promise
+  if (signal.aborted) {
+    onAbort?.()
+    return Promise.reject(abortError())
+  }
+  return new Promise<T>((resolve, reject) => {
+    const handle = (): void => {
+      onAbort?.()
+      reject(abortError())
+    }
+    signal.addEventListener('abort', handle, { once: true })
+    promise.then(
+      (value) => {
+        signal.removeEventListener('abort', handle)
+        resolve(value)
+      },
+      (error: unknown) => {
+        signal.removeEventListener('abort', handle)
+        reject(error)
+      },
+    )
+  })
+}
+
 const audioBufferToWebMFast = async (
   audioBuffer: AudioBuffer,
   onProgress: ProgressCallback = null,
@@ -79,8 +123,10 @@ const audioBufferToWebMFast = async (
 const audioBufferToWebMFallback = (
   audioBuffer: AudioBuffer,
   onProgress: ProgressCallback = null,
+  signal?: AbortSignal,
 ): Promise<Blob> => {
-  return new Promise((resolve, reject) => {
+  let stop: (() => void) | null = null
+  const recording = new Promise<Blob>((resolve, reject) => {
     try {
       const audioContext = new AudioContext()
       audioContext.suspend()
@@ -128,6 +174,14 @@ const audioBufferToWebMFallback = (
         reject((e as Event & { error?: Error }).error || new Error('MediaRecorder error'))
       }
 
+      // Abbruch: Aufnahme in Echtzeit sofort beenden statt bis zum Ende abzuspielen.
+      stop = () => {
+        if (progressInterval) clearInterval(progressInterval)
+        mediaRecorder.onstop = null
+        if (mediaRecorder.state !== 'inactive') mediaRecorder.stop()
+        audioContext.close()
+      }
+
       audioContext.resume().then(() => {
         mediaRecorder.start()
         source.start(0)
@@ -141,21 +195,38 @@ const audioBufferToWebMFallback = (
       reject(error)
     }
   })
+  return abortable(recording, signal, () => stop?.())
 }
 
 const audioBufferToWebM = (
   audioBuffer: AudioBuffer,
   onProgress: ProgressCallback = null,
+  signal?: AbortSignal,
 ): Promise<Blob> => {
-  if (typeof AudioEncoder !== 'undefined') return audioBufferToWebMFast(audioBuffer, onProgress)
-  return audioBufferToWebMFallback(audioBuffer, onProgress)
+  if (typeof AudioEncoder !== 'undefined')
+    return abortable(audioBufferToWebMFast(audioBuffer, onProgress), signal)
+  return audioBufferToWebMFallback(audioBuffer, onProgress, signal)
 }
 
+/**
+ * Erzeugt die Exportdatei aus `processedBuffer` (sonst `originalBuffer`). Liest die
+ * Puffer nur (MP3: Kopie an den Worker), verändert die Datei in der Liste also nie.
+ */
 const getFileBlob = async (
   file: AudioFileData,
   format: string,
   onProgress: ProgressCallback = null,
+  signal?: AbortSignal,
 ): Promise<ExportResult> => {
+  throwIfAborted(signal)
+  // Späte Fortschrittsmeldungen nach einem Abbruch ignorieren, sonst öffnet
+  // setProgress das Overlay erneut.
+  const userProgress = onProgress
+  onProgress = userProgress
+    ? (pct) => {
+        if (!signal?.aborted) userProgress(pct)
+      }
+    : null
   const exportBuffer = file.processedBuffer || file.originalBuffer
   if (!exportBuffer) throw new Error('No audio data to export')
 
@@ -165,18 +236,22 @@ const getFileBlob = async (
     const left = exportBuffer.getChannelData(0)
     const right = exportBuffer.numberOfChannels > 1 ? exportBuffer.getChannelData(1) : left
 
-    const mp3Blob = await new Promise<Blob>((resolve, reject) => {
-      const worker = new Worker(new URL('../workers/mp3Worker.ts', import.meta.url), {
+    let worker: Worker | null = null
+    const encoding = new Promise<Blob>((resolve, reject) => {
+      worker = new Worker(new URL('../workers/mp3Worker.ts', import.meta.url), {
         type: 'module',
       })
       worker.onmessage = (e: MessageEvent<Mp3WorkerOutput>) => {
         if (e.data.progress !== undefined && onProgress) onProgress(e.data.progress)
         if (e.data.done && e.data.result) {
-          worker.terminate()
+          worker?.terminate()
           resolve(new Blob([new Uint8Array(e.data.result)], { type: 'audio/mp3' }))
         }
       }
-      worker.onerror = (err) => reject(err)
+      worker.onerror = (err) => {
+        worker?.terminate()
+        reject(err)
+      }
       const leftBuf = new Float32Array(left)
       const rightBuf = new Float32Array(right)
       worker.postMessage(
@@ -190,11 +265,13 @@ const getFileBlob = async (
         [leftBuf.buffer, rightBuf.buffer],
       )
     })
+    // Abbruch beendet den Worker sofort; die Kopien der Kanäle werden verworfen.
+    const mp3Blob = await abortable(encoding, signal, () => worker?.terminate())
     return { blob: mp3Blob, filename: `${baseName}.mp3` }
   }
 
   if (format === 'webm') {
-    const webmBlob = await audioBufferToWebM(exportBuffer, onProgress)
+    const webmBlob = await audioBufferToWebM(exportBuffer, onProgress, signal)
     return { blob: webmBlob, filename: `${baseName}.webm` }
   }
 
@@ -215,6 +292,7 @@ export const exportFile = async (
   setLoadingMessage: (msg: string) => void,
   setStatus: SetStatus,
   onProgress?: (pct: number) => void,
+  signal?: AbortSignal,
 ): Promise<void> => {
   // Ask for the save location FIRST, while the click's user activation is still
   // valid — before the potentially long MP3/WebM conversion runs. On browsers
@@ -236,11 +314,18 @@ export const exportFile = async (
   }
 
   try {
-    const { blob, filename } = await getFileBlob(file, format, (pct) => {
-      onProgress?.(pct)
-      if (format === 'mp3') setLoadingMessage(t('dsp.mp3Progress', { pct }))
-      else if (format === 'webm') setLoadingMessage(t('dsp.webmProgress', { pct }))
-    })
+    const { blob, filename } = await getFileBlob(
+      file,
+      format,
+      (pct) => {
+        onProgress?.(pct)
+        if (format === 'mp3') setLoadingMessage(t('dsp.mp3Progress', { pct }))
+        else if (format === 'webm') setLoadingMessage(t('dsp.webmProgress', { pct }))
+      },
+      signal,
+    )
+    // Nach einem Abbruch nichts mehr speichern oder herunterladen.
+    throwIfAborted(signal)
     if (handle) {
       await writeBlobToFileHandle(handle, blob)
       setStatus(t('status.saved', { name: file.name }), 'success')
@@ -249,6 +334,10 @@ export const exportFile = async (
       setStatus(t('status.downloaded', { name: file.name }), 'success')
     }
   } catch (error) {
+    if (isAbortError(error)) {
+      setStatus(t('status.exportCancelled', { name: file.name }), 'info')
+      return
+    }
     console.error(`Error exporting ${file.name}:`, error)
     setStatus(t('status.exportError', { name: file.name }), 'error')
   }
@@ -275,6 +364,7 @@ export const exportAll = async (
   setProgress: (label: string, value: number) => void,
   setLoadingMessage: (msg: string) => void,
   setStatus: SetStatus,
+  signal?: AbortSignal,
 ): Promise<void> => {
   const zipName = `audio-normalized-${new Date().toISOString().slice(0, 10)}.zip`
 
@@ -305,25 +395,37 @@ export const exportAll = async (
       const file = audioFiles[i]
       setLoadingMessage(t('dsp.processingFile', { name: file.name, index: i + 1, total }))
 
-      const { blob, filename } = await getFileBlob(file, format, (pct) => {
-        setProgress(t('dsp.export'), (i / total) * 100 + (pct / 100) * (100 / total))
-        if (format === 'mp3') setLoadingMessage(t('dsp.mp3ProgressFile', { name: file.name, pct }))
-        else if (format === 'webm')
-          setLoadingMessage(t('dsp.webmProgressFile', { name: file.name, pct }))
-      })
+      const { blob, filename } = await getFileBlob(
+        file,
+        format,
+        (pct) => {
+          setProgress(t('dsp.export'), (i / total) * 100 + (pct / 100) * (100 / total))
+          if (format === 'mp3')
+            setLoadingMessage(t('dsp.mp3ProgressFile', { name: file.name, pct }))
+          else if (format === 'webm')
+            setLoadingMessage(t('dsp.webmProgressFile', { name: file.name, pct }))
+        },
+        signal,
+      )
 
       zip.file(uniqueEntryName(filename, usedNames), blob)
       setProgress(t('dsp.export'), ((i + 1) / total) * 100)
     }
 
     setLoadingMessage(t('dsp.zipFinalizing'))
-    const zipBlob = await zip.generateAsync(
-      { type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } },
-      (meta) => {
-        setProgress(t('dsp.zip'), meta.percent)
-        setLoadingMessage(t('dsp.zipProgress', { pct: Math.round(meta.percent) }))
-      },
+    const zipBlob = await abortable(
+      zip.generateAsync(
+        { type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } },
+        (meta) => {
+          if (signal?.aborted) return
+          setProgress(t('dsp.zip'), meta.percent)
+          setLoadingMessage(t('dsp.zipProgress', { pct: Math.round(meta.percent) }))
+        },
+      ),
+      signal,
     )
+    // Nach einem Abbruch nichts mehr speichern oder herunterladen.
+    throwIfAborted(signal)
 
     if (handle) {
       await writeBlobToFileHandle(handle, zipBlob)
@@ -333,6 +435,10 @@ export const exportAll = async (
       setStatus(t('status.zipDownloaded', { count: total }), 'success')
     }
   } catch (error) {
+    if (isAbortError(error)) {
+      setStatus(t('status.zipCancelled'), 'info')
+      return
+    }
     console.error('Error creating ZIP:', error)
     setStatus(t('status.zipError'), 'error')
   }

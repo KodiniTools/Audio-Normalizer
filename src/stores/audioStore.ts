@@ -1083,10 +1083,32 @@ export const useAudioStore = defineStore('audio', () => {
 
   // ── Export ─────────────────────────────────────────────────────────────────
 
+  // Laufender Export (Einzeldatei oder ZIP), den „Abbrechen“ im Overlay stoppt.
+  // Ein Export liest die bearbeiteten Puffer nur; ein Abbruch ändert keine Datei.
+  const exportAbort = shallowRef<AbortController | null>(null)
+  const canCancelExport = computed(() => exportAbort.value !== null)
+
+  const cancelExport = (): void => {
+    exportAbort.value?.abort()
+  }
+
+  const startExport = (): AbortController => {
+    exportAbort.value?.abort()
+    const controller = new AbortController()
+    exportAbort.value = controller
+    return controller
+  }
+
+  const finishExport = (controller: AbortController): void => {
+    if (exportAbort.value === controller) exportAbort.value = null
+    endLoading()
+  }
+
   const exportFile = async (
     file: AudioFileData,
     format: string = downloadFormat.value,
   ): Promise<void> => {
+    const controller = startExport()
     isLoading.value = true
     loadingProgress.value = null
     loadingMessage.value = t('dsp.exportingFile', { name: file.name })
@@ -1102,9 +1124,10 @@ export const useAudioStore = defineStore('audio', () => {
         (pct) => {
           loadingProgress.value = pct
         },
+        controller.signal,
       )
     } finally {
-      endLoading()
+      finishExport(controller)
     }
   }
 
@@ -1116,6 +1139,7 @@ export const useAudioStore = defineStore('audio', () => {
       setStatus(t('status.noProcessedFiles'), 'warning')
       return
     }
+    const controller = startExport()
     isLoading.value = true
     loadingMessage.value = t('dsp.zipCreating')
     try {
@@ -1127,9 +1151,10 @@ export const useAudioStore = defineStore('audio', () => {
           loadingMessage.value = msg
         },
         setStatus,
+        controller.signal,
       )
     } finally {
-      endLoading()
+      finishExport(controller)
     }
   }
 
@@ -1181,6 +1206,8 @@ export const useAudioStore = defineStore('audio', () => {
     removeFile,
     exportFile,
     exportAll,
+    canCancelExport,
+    cancelExport,
     deleteAll,
     resetAll,
     // Undo / redo history

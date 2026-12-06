@@ -62,7 +62,7 @@
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
 
-  /* Konsole der App-Ansicht (Look des MP3 Konverters): bleibt in beiden Themes dunkel */
+  /* Konsole der App-Ansicht (Look des MP3 Konverters): im Dark-Modus dunkel, im Light-Modus hell (.light-theme) */
   --ds-console-text: #eef1f5;
   --ds-console-muted: #b4bcc8;
   --ds-console-gold: #e9c27c;
@@ -89,6 +89,9 @@
   --ds-console-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --ds-console-shadow:
     0 30px 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ds-console-disabled-bg: #2a2c31;
+  --ds-console-disabled-text: #b4bcc8;
+  --ds-console-scheme: dark;
 
   /* === Typografie === */
   --ds-font-sans: 'Supreme', sans-serif;
@@ -195,33 +198,36 @@
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
 
-  /* Konsole der App-Ansicht (Look des MP3 Konverters): bleibt in beiden Themes dunkel */
-  --ds-console-text: #eef1f5;
-  --ds-console-muted: #b4bcc8;
-  --ds-console-gold: #e9c27c;
-  --ds-console-border: #3b4658;
-  --ds-console-control-border: #5a5f69;
-  --ds-console-lcd: #151a22;
-  --ds-console-lcd-line: #0c0f14;
-  --ds-console-danger: #fca5a5;
-  --ds-console-focus: #69dce8;
-  --ds-console-hover: #8c6a33;
-  --ds-console-success: #66d692;
-  --ds-console-rail: #101318;
-  --ds-console-rail-fill: #2f8ae8;
+  /* Konsole der App-Ansicht: im Light-Modus hell (Papier-Töne), Texte und Rahmen nach WCAG AA */
+  --ds-console-text: #14213a;
+  --ds-console-muted: #3f4a60;
+  --ds-console-gold: #7a5218;
+  --ds-console-border: #b8b2a4;
+  --ds-console-control-border: #7d786b;
+  --ds-console-lcd: #ffffff;
+  --ds-console-lcd-line: #b8b2a4;
+  --ds-console-danger: #b42318;
+  --ds-console-focus: #0b5cad;
+  --ds-console-hover: #8f6320;
+  --ds-console-success: #136c39;
+  --ds-console-rail: #d9d5cc;
+  --ds-console-rail-fill: #1f6fc4;
   --ds-console-knob-border: #7a5218;
   --ds-console-on-knob: #2a1a04;
+  --ds-console-disabled-bg: #ebe8e1;
+  --ds-console-disabled-text: #4d566a;
   --ds-console-knob: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
-  --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
-  --ds-console-screen: linear-gradient(180deg, #34363c, #26282d);
-  --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
-  --ds-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --ds-console-bg: linear-gradient(180deg, #fdfcf9, #f1efe9);
+  --ds-console-screen: linear-gradient(180deg, #f4f2ed, #ebe8e1);
+  --ds-console-btn: linear-gradient(180deg, #ffffff, #f1efea);
+  --ds-console-btn-hover: linear-gradient(180deg, #fbf5ea, #f1e6d2);
   --ds-console-lcd-grid:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
-  --ds-console-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
+  --ds-console-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --ds-console-shadow:
-    0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 48px -24px rgba(40, 30, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ds-console-scheme: light;
 }
 
 /* === Light (SSI-Partials, spiegelt .light-theme vollständig) === */
@@ -262,31 +268,34 @@
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
 
-  /* Konsole der App-Ansicht (Look des MP3 Konverters): bleibt in beiden Themes dunkel */
-  --ds-console-text: #eef1f5;
-  --ds-console-muted: #b4bcc8;
-  --ds-console-gold: #e9c27c;
-  --ds-console-border: #3b4658;
-  --ds-console-control-border: #5a5f69;
-  --ds-console-lcd: #151a22;
-  --ds-console-lcd-line: #0c0f14;
-  --ds-console-danger: #fca5a5;
-  --ds-console-focus: #69dce8;
-  --ds-console-hover: #8c6a33;
-  --ds-console-success: #66d692;
-  --ds-console-rail: #101318;
-  --ds-console-rail-fill: #2f8ae8;
+  /* Konsole der App-Ansicht: im Light-Modus hell (Papier-Töne), Texte und Rahmen nach WCAG AA */
+  --ds-console-text: #14213a;
+  --ds-console-muted: #3f4a60;
+  --ds-console-gold: #7a5218;
+  --ds-console-border: #b8b2a4;
+  --ds-console-control-border: #7d786b;
+  --ds-console-lcd: #ffffff;
+  --ds-console-lcd-line: #b8b2a4;
+  --ds-console-danger: #b42318;
+  --ds-console-focus: #0b5cad;
+  --ds-console-hover: #8f6320;
+  --ds-console-success: #136c39;
+  --ds-console-rail: #d9d5cc;
+  --ds-console-rail-fill: #1f6fc4;
   --ds-console-knob-border: #7a5218;
   --ds-console-on-knob: #2a1a04;
+  --ds-console-disabled-bg: #ebe8e1;
+  --ds-console-disabled-text: #4d566a;
   --ds-console-knob: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
-  --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
-  --ds-console-screen: linear-gradient(180deg, #34363c, #26282d);
-  --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
-  --ds-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --ds-console-bg: linear-gradient(180deg, #fdfcf9, #f1efe9);
+  --ds-console-screen: linear-gradient(180deg, #f4f2ed, #ebe8e1);
+  --ds-console-btn: linear-gradient(180deg, #ffffff, #f1efea);
+  --ds-console-btn-hover: linear-gradient(180deg, #fbf5ea, #f1e6d2);
   --ds-console-lcd-grid:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
-  --ds-console-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
+  --ds-console-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --ds-console-shadow:
-    0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 48px -24px rgba(40, 30, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ds-console-scheme: light;
 }

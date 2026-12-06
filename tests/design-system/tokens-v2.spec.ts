@@ -187,6 +187,27 @@ describe('Konsole der App-Ansicht (WCAG AA)', () => {
       expect(contrastRatio(colors.consoleFocus, surface)).toBeGreaterThanOrEqual(3)
     }
   })
+
+  it('light: Rahmen von Buttons und Feldern heben sich von jeder Fläche ab (3:1)', () => {
+    const colors = themeColorsV2('light')
+    const surfaces = [
+      ...stops(lightBlock, '--ds-console-bg'),
+      ...stops(lightBlock, '--ds-console-screen'),
+      colors.consoleLcd,
+      colors.surface1,
+    ]
+    for (const surface of surfaces) {
+      expect(contrastRatio(colors.consoleControlBorder, surface)).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('light: gesperrte Bedienelemente bleiben lesbar (4,5:1)', () => {
+    const colors = themeColorsV2('light')
+    expect(
+      contrastRatio(colors.consoleDisabledText, colors.consoleDisabledBg),
+    ).toBeGreaterThanOrEqual(AA)
+    expect(contrastRatio(colors.consoleDisabledText, colors.surface1)).toBeGreaterThanOrEqual(AA)
+  })
 })
 
 describe('Player der Konsole (WCAG 1.4.11, 3:1)', () => {

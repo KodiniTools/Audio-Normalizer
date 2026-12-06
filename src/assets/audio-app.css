@@ -750,6 +750,18 @@
   animation: an-indeterminate 1.1s ease-in-out infinite;
 }
 
+.audio-app .loading-cancel {
+  min-width: 9rem;
+}
+
+.audio-app .loading-cancel-hint {
+  margin: calc(var(--ds-space-2) * -1) 0 0;
+  color: var(--ds-text-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading);
+  text-align: center;
+}
+
 .audio-app .loading-progress-pct {
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-bold);

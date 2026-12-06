@@ -3,10 +3,10 @@
  * (Vorbild: KodiniTools/MP3-Konverter, src/assets/styles/converter-console.css).
  *
  * Links die dunkle Konsole (Eingang als Display, Zielwerte, Presets, Werkzeuge),
- * rechts Aktionen und Weiterleitung, darunter die Playliste. Die Konsole bleibt wie
- * im MP3 Konverter in hellem und dunklem Theme dunkel; alle Farben, Verläufe und
- * Schatten kommen aus den --ds-console-*-Tokens (tokens-v2.css). Jede Regel ist auf
- * .audio-app.console-look begrenzt (tests/designTokens.spec.ts).
+ * rechts Aktionen und Weiterleitung, darunter die Playliste. Die Konsole ist im
+ * Dark-Modus dunkel wie im MP3 Konverter und im Light-Modus hell; alle Farben,
+ * Verläufe und Schatten kommen aus den --ds-console-*-Tokens (tokens-v2.css). Jede
+ * Regel ist auf .audio-app.console-look begrenzt (tests/designTokens.spec.ts).
  */
 
 /* ---------- Seitenrahmen: breitere Arbeitsfläche ---------- */
@@ -102,7 +102,7 @@
   background: var(--ds-console-bg);
   box-shadow: var(--ds-console-shadow);
   color: var(--ds-console-text);
-  color-scheme: dark;
+  color-scheme: var(--ds-console-scheme);
 }
 
 #app .audio-app.console-look .console :focus-visible {
@@ -402,7 +402,7 @@
   background: var(--ds-console-bg);
   box-shadow: var(--ds-console-shadow);
   color: var(--ds-console-text);
-  color-scheme: dark;
+  color-scheme: var(--ds-console-scheme);
 }
 
 #app .audio-app.console-look .player-bar :focus-visible {
@@ -496,6 +496,49 @@
     width: 28px;
     height: 18px;
   }
+}
+
+/* ---------- Light-Modus: Bedienelemente nach WCAG AA ----------
+ * Im Dark-Modus bleiben gesperrte Elemente wie bisher halb transparent. Im Light-Modus
+ * würde die Deckkraft Text unter 4,5:1 drücken; dort tragen sie stattdessen eine
+ * eigene ruhige Fläche mit lesbarer Schrift (--ds-console-disabled-*). */
+/* Aktive Buttons der Seitenspalte: weiße Fläche mit kräftigem Rahmen (3:1),
+   damit sie sich klar von gesperrten unterscheiden */
+:root[data-theme='light']
+  #app
+  .audio-app.console-look
+  .side
+  .btn:not(.btn--primary):not(:disabled) {
+  border-color: var(--ds-console-control-border);
+  background: var(--ds-surface-1);
+}
+
+:root[data-theme='light']
+  #app
+  .audio-app.console-look
+  .side
+  .btn:not(.btn--primary):not(:disabled):hover {
+  border-color: var(--ds-console-hover);
+  background: var(--ds-surface-2);
+}
+
+:root[data-theme='light']
+  #app
+  .audio-app.console-look
+  :is(.btn, .chip, .preset-btn, .pb-btn, .pb-icon-btn, .ctrl-input, .ctrl-select):disabled {
+  border-color: var(--ds-console-border);
+  background: var(--ds-console-disabled-bg);
+  color: var(--ds-console-disabled-text);
+  box-shadow: none;
+  opacity: 1;
+}
+
+:root[data-theme='light']
+  #app
+  .audio-app.console-look
+  :disabled
+  :is(.preset-name, .preset-meta, .preset-icon) {
+  color: var(--ds-console-disabled-text);
 }
 
 /* ---------- Responsiv ---------- */

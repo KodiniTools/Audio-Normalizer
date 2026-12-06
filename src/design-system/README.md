@@ -60,7 +60,10 @@ festgelegten Blau-Cyan- und Flächenverläufe sowie die flexible Hero-Schriftgr�
 Primär-Buttons tragen `--ds-accent-fill-grad` (Hover `--ds-accent-fill-grad-hover`), den dreistufigen
 dunkelgoldenen Verlauf der KodiniTools-Startseite; der Verlauf steht nur in der Token-Datei.
 Dritte Ausnahme: die Konsole der App-Ansicht (`src/assets/kodini-console-stage5.css`, Look des
-MP3 Konverters). Sie bleibt in beiden Themes dunkel und nutzt nur die `--ds-console-*`-Tokens
+MP3 Konverters). Sie ist im Dark-Modus dunkel und im Light-Modus hell (Papier-Töne) und nutzt nur die `--ds-console-*`-Tokens
 (Flächen-, Button- und Display-Verläufe, `--ds-console-shadow`, `--ds-console-inset`) sowie
 `--ds-radius-xl` (24 px). Jede Regel der Datei ist auf `.audio-app.console-look` begrenzt;
 `tests/design-system/tokens-v2.spec.ts` prüft Konsolentext, Gold und Fokus gegen jede Verlaufsstufe (AA).
+Gesperrte Bedienelemente sind im Dark-Modus halb transparent; im Light-Modus tragen sie stattdessen
+`--ds-console-disabled-bg` mit `--ds-console-disabled-text` (≥ 4,5:1). `--ds-console-scheme` setzt
+`color-scheme` der Konsole (dark/light) für native Felder.

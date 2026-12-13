@@ -79,6 +79,13 @@ const LOCAL_VARS = new Set(['--toast-accent', '--pb-progress'])
 const LAYOUT_FILE = join('src', 'assets', 'kodini-layout-stage1.css')
 /** Konsole der App-Ansicht (Look des MP3 Konverters): eigene Schatten und der Radius xl. */
 const CONSOLE_FILE = join('src', 'assets', 'kodini-console-stage5.css')
+/** Anleitung im Konsolen-Look: dieselben Ausnahmen, Regeln auf .guide-page.console-look begrenzt. */
+const GUIDE_CONSOLE_FILE = join('src', 'assets', 'kodini-guide-console.css')
+/** Konsolen-Dateien und der Bereich, auf den jede ihrer Regeln begrenzt ist. */
+const CONSOLE_SCOPES = new Map([
+  [CONSOLE_FILE, '.audio-app.console-look'],
+  [GUIDE_CONSOLE_FILE, '.guide-page.console-look'],
+])
 /** Hellgoldene Buttons: einzige Quelle für Farbe, Zustände und Fokus aller Buttons. */
 const GOLD_BUTTONS_FILE = join('src', 'assets', 'kodini-buttons-gold.css')
 const CONSOLE_SHADOWS = new Set(['var(--ds-console-shadow)', 'var(--ds-console-inset)'])
@@ -171,7 +178,7 @@ describe('Farben und Effekte', () => {
       (d) =>
         d.property === 'box-shadow' &&
         !allowed.has(d.value) &&
-        !(d.file === CONSOLE_FILE && CONSOLE_SHADOWS.has(d.value)),
+        !(CONSOLE_SCOPES.has(d.file) && CONSOLE_SHADOWS.has(d.value)),
     )
     expect(offenders.map(show)).toEqual([])
   })
@@ -229,19 +236,21 @@ function topLevelParts(selector: string): string[] {
 }
 
 describe('Konsole der App-Ansicht', () => {
-  it('begrenzt jede Regel auf .audio-app.console-look', () => {
-    const offenders = rules.filter(
-      (r) =>
-        r.file === CONSOLE_FILE &&
+  it('begrenzt jede Regel auf .audio-app.console-look bzw. .guide-page.console-look', () => {
+    const offenders = rules.filter((r) => {
+      const scope = CONSOLE_SCOPES.get(r.file)
+      return (
+        scope !== undefined &&
         !r.selector.startsWith('@') &&
-        !topLevelParts(r.selector).every((part) => part.includes('.audio-app.console-look')),
-    )
+        !topLevelParts(r.selector).every((part) => part.includes(scope))
+      )
+    })
     expect(offenders.map((r) => r.selector)).toEqual([])
   })
 
-  it('nutzt --ds-console-*-Tokens nur in der Konsolen-Datei', () => {
+  it('nutzt --ds-console-*-Tokens nur in den Konsolen-Dateien', () => {
     const offenders = declarations.filter(
-      (d) => d.value.includes('var(--ds-console-') && d.file !== CONSOLE_FILE,
+      (d) => d.value.includes('var(--ds-console-') && !CONSOLE_SCOPES.has(d.file),
     )
     expect(offenders.map(show)).toEqual([])
   })
@@ -253,7 +262,7 @@ describe('Form, Motion, Typografie', () => {
       (d) =>
         d.property === 'border-radius' &&
         !/^(?:var\(--ds-radius-(?:sm|md|lg|full)\)|50%|0)$/.test(d.value) &&
-        !(d.file === CONSOLE_FILE && d.value === 'var(--ds-radius-xl)'),
+        !(CONSOLE_SCOPES.has(d.file) && d.value === 'var(--ds-radius-xl)'),
     )
     expect(offenders.map(show)).toEqual([])
   })

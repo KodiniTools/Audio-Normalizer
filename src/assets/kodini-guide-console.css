@@ -1,0 +1,171 @@
+/*
+ * Anleitung im Konsolen-Look der App-Ansicht (kodini-console-stage5.css,
+ * Vorbild KodiniTools/MP3-Konverter).
+ *
+ * Inhaltsverzeichnis und Abschnitte sind Konsolen-Paneele, Hinweise erscheinen
+ * als Display mit Raster, Karten als Bildschirmrahmen, Tipp-Nummern als
+ * Goldknopf. Im Dark-Modus dunkel, im Light-Modus hell; alle Farben, Verläufe
+ * und Schatten kommen aus den --ds-console-*-Tokens (tokens-v2.css), deren
+ * Kontraste tests/design-system/tokens-v2.spec.ts prüft. Jede Regel ist auf
+ * .guide-page.console-look begrenzt (tests/designTokens.spec.ts).
+ */
+
+/* ---------- Seitenrahmen ---------- */
+#app .guide-page.console-look :is(.guide-intro, .guide-main) {
+  max-width: 1220px;
+  padding-inline: clamp(var(--ds-space-3), 3vw, var(--ds-space-6));
+}
+
+#app .guide-page.console-look .guide-main {
+  grid-template-columns: minmax(200px, 24%) minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+#app .guide-page.console-look .guide-intro h1 {
+  font-size: var(--ds-text-3xl);
+  font-weight: var(--ds-weight-regular);
+  color: var(--ds-text);
+}
+
+#app .guide-page.console-look .guide-intro-icon {
+  color: var(--ds-hero-title);
+}
+
+/* ---------- Konsolen-Paneele: Inhaltsverzeichnis und Abschnitte ---------- */
+#app .guide-page.console-look :is(.toc, .section) {
+  border: var(--ds-border-width) solid var(--ds-console-border);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-console-bg);
+  box-shadow: var(--ds-console-shadow);
+  color: var(--ds-console-text);
+  color-scheme: var(--ds-console-scheme);
+}
+
+#app .guide-page.console-look .section {
+  padding: var(--ds-space-5);
+}
+
+#app .guide-page.console-look .section-highlight {
+  border-color: var(--ds-console-knob-border);
+}
+
+#app .guide-page.console-look :focus-visible {
+  outline: 2px solid var(--ds-console-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Kopfzeile eines Abschnitts wie der Kopf des Konsolen-Bildschirms */
+#app .guide-page.console-look .section-header {
+  border-bottom-color: var(--ds-console-border);
+}
+
+#app .guide-page.console-look :is(.section-header h2, .subsection h3, .grid-item h4, .tip-card h4) {
+  color: var(--ds-console-text);
+  font-weight: var(--ds-weight-regular);
+}
+
+#app .guide-page.console-look .section-icon,
+#app .guide-page.console-look .feature-list li::before {
+  color: var(--ds-console-gold);
+}
+
+#app .guide-page.console-look .subsection-icon {
+  color: var(--ds-console-muted);
+}
+
+#app
+  .guide-page.console-look
+  :is(.section-intro, .subsection p, .feature-list li, .check-list li, .grid-item p, .tip-card p) {
+  color: var(--ds-console-muted);
+}
+
+#app .guide-page.console-look :is(.feature-list li strong, .check-list li strong) {
+  color: var(--ds-console-text);
+}
+
+#app .guide-page.console-look .check-icon {
+  color: var(--ds-console-success);
+}
+
+/* ---------- Inhaltsverzeichnis ---------- */
+#app .guide-page.console-look .toc {
+  padding: var(--ds-space-4);
+}
+
+#app .guide-page.console-look .toc-title {
+  color: var(--ds-console-muted);
+}
+
+#app .guide-page.console-look .toc-link {
+  border: var(--ds-border-width) solid transparent;
+  color: var(--ds-console-text);
+}
+
+#app .guide-page.console-look .toc-link:hover {
+  border-color: var(--ds-console-hover);
+  background: var(--ds-console-btn-hover);
+  color: var(--ds-console-text);
+}
+
+/* ---------- Hinweise als Display mit Raster ---------- */
+#app .guide-page.console-look :is(.info-box, .tip-box, .warning-box) {
+  border: var(--ds-border-width) solid var(--ds-console-lcd-line);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-console-lcd-grid), var(--ds-console-lcd);
+  color: var(--ds-console-muted);
+}
+
+#app .guide-page.console-look :is(.info-box, .tip-box, .warning-box) strong {
+  color: var(--ds-console-text);
+}
+
+#app .guide-page.console-look .info-box li {
+  color: var(--ds-console-muted);
+}
+
+#app .guide-page.console-look .tip-box strong::before {
+  background: var(--ds-console-gold);
+}
+
+/* ---------- Karten als Bildschirmrahmen, Nummern als Goldknopf ---------- */
+#app .guide-page.console-look :is(.grid-item, .tip-card) {
+  border: var(--ds-border-width) solid var(--ds-console-control-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-console-screen);
+  box-shadow: var(--ds-console-inset);
+}
+
+#app .guide-page.console-look .tip-number {
+  border: var(--ds-border-width) solid var(--ds-console-knob-border);
+  background: var(--ds-console-knob);
+  color: var(--ds-console-on-knob);
+}
+
+/* ---------- Mobil: Inhaltsverzeichnis als Tastenreihe ---------- */
+@media (max-width: 768px) {
+  #app .guide-page.console-look .guide-main {
+    grid-template-columns: 1fr;
+  }
+
+  #app .guide-page.console-look .toc-link {
+    border-color: var(--ds-console-control-border);
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-console-btn);
+    box-shadow: var(--ds-console-inset);
+  }
+
+  #app .guide-page.console-look .section {
+    padding: var(--ds-space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  #app .guide-page.console-look .section {
+    padding: var(--ds-space-3);
+  }
+
+  #app .guide-page.console-look .guide-intro h1 {
+    font-size: var(--ds-text-2xl);
+  }
+}

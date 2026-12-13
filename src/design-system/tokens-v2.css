@@ -93,9 +93,9 @@
   --ds-console-disabled-text: #b4bcc8;
   --ds-console-scheme: dark;
 
-  /* Hellgoldene Buttons (alle Buttons, Links im Button-Look): Dark dunkle Schrift #2a1a04
-     (6,8–12,6:1 auf jeder Stufe). Light: weiße Schrift mit 1-px-Umriss #2a1a04 (Umriss gegen
-     Gold 6,8–13,7:1, Weiß gegen Umriss 16,8:1), Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
+  /* Hellgoldene Buttons (alle Buttons, Links im Button-Look): dunkle Schrift #2a1a04 in Dark
+     und Light (6,8–12,6:1 bzw. 6,8–13,7:1 auf jeder Stufe), Rahmen #7a5218 gegen helle
+     Flächen 5,5–6,9:1 (Seite 6,3:1). Die Umriss-Tokens stehen auf none. */
   --ds-gold-btn-text: #2a1a04;
   --ds-gold-btn-outline: #2a1a04;
   --ds-gold-btn-border: #7a5218;
@@ -248,10 +248,9 @@
     0 24px 48px -24px rgba(40, 30, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --ds-console-scheme: light;
 
-  /* Hellgoldene Buttons: weiße Schrift mit 1-px-Umriss #2a1a04 (WCAG 2.2, Note 5 zu
-     „contrast ratio“: ein schmaler Umriss zählt zum Buchstaben). Umriss gegen jede Goldstufe
-     6,8–13,7:1, Weiß gegen Umriss 16,8:1, Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
-  --ds-gold-btn-text: #ffffff;
+  /* Hellgoldene Buttons: dunkle Schrift #2a1a04 wie im Dark (6,8–13,7:1 auf jeder Stufe),
+     ohne Umriss; Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
+  --ds-gold-btn-text: #2a1a04;
   --ds-gold-btn-outline: #2a1a04;
   --ds-gold-btn-border: #7a5218;
   --ds-gold-btn-focus: #0b5cad;
@@ -264,11 +263,8 @@
   --ds-gold-btn-bg-hover: linear-gradient(180deg, #fdebc6 0%, #ecc985 55%, #d8a650 100%);
   --ds-gold-btn-bg-active: linear-gradient(180deg, #d09c50 0%, #e2b56a 100%);
   --ds-gold-btn-selected: inset 0 0 0 2px #2a1a04;
-  --ds-gold-btn-text-outline:
-    -1px -1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px 0 0 #2a1a04, 1px 0 0 #2a1a04,
-    -1px 1px 0 #2a1a04, 0 1px 0 #2a1a04, 1px 1px 0 #2a1a04;
-  --ds-gold-btn-icon-outline: drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04)
-    drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04);
+  --ds-gold-btn-text-outline: none;
+  --ds-gold-btn-icon-outline: none;
 }
 
 /* === Light (SSI-Partials, spiegelt .light-theme vollständig) === */
@@ -340,10 +336,9 @@
     0 24px 48px -24px rgba(40, 30, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --ds-console-scheme: light;
 
-  /* Hellgoldene Buttons: weiße Schrift mit 1-px-Umriss #2a1a04 (WCAG 2.2, Note 5 zu
-     „contrast ratio“: ein schmaler Umriss zählt zum Buchstaben). Umriss gegen jede Goldstufe
-     6,8–13,7:1, Weiß gegen Umriss 16,8:1, Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
-  --ds-gold-btn-text: #ffffff;
+  /* Hellgoldene Buttons: dunkle Schrift #2a1a04 wie im Dark (6,8–13,7:1 auf jeder Stufe),
+     ohne Umriss; Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
+  --ds-gold-btn-text: #2a1a04;
   --ds-gold-btn-outline: #2a1a04;
   --ds-gold-btn-border: #7a5218;
   --ds-gold-btn-focus: #0b5cad;
@@ -356,9 +351,6 @@
   --ds-gold-btn-bg-hover: linear-gradient(180deg, #fdebc6 0%, #ecc985 55%, #d8a650 100%);
   --ds-gold-btn-bg-active: linear-gradient(180deg, #d09c50 0%, #e2b56a 100%);
   --ds-gold-btn-selected: inset 0 0 0 2px #2a1a04;
-  --ds-gold-btn-text-outline:
-    -1px -1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px 0 0 #2a1a04, 1px 0 0 #2a1a04,
-    -1px 1px 0 #2a1a04, 0 1px 0 #2a1a04, 1px 1px 0 #2a1a04;
-  --ds-gold-btn-icon-outline: drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04)
-    drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04);
+  --ds-gold-btn-text-outline: none;
+  --ds-gold-btn-icon-outline: none;
 }

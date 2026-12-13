@@ -215,7 +215,7 @@ body
 }
 
 /* Aktive Sprache im Umschalter der SSI-Navigation: hellgold wie alle Buttons
-   (kodini-buttons-gold.css), Dark mit dunkler Schrift, Light weiß mit Umriss. Die Regeln oben nehmen jedem
+   (kodini-buttons-gold.css), mit dunkler Schrift. Die Regeln oben nehmen jedem
    Element der Partials den Hintergrund und erzwingen die Textfarbe; ohne diese Ausnahme
    bleibt die .active-Markierung des Partials unsichtbar. Gleicher Selektor-Vorspann wie
    die Textfarben-Regel (gleiche Spezifität, steht danach und gewinnt). */

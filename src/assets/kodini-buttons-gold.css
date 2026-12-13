@@ -5,12 +5,10 @@
    Button-Look. Die Komponenten und Etappen-Dateien setzen nur noch Maße.
    Werte ausschließlich aus den Tokens --ds-gold-btn-* (tokens-v2.css):
 
-   - Dark: dunkle Schrift #2a1a04, 6,8–12,6:1 auf jeder Goldstufe.
-   - Light: weiße Schrift mit 1-px-Umriss #2a1a04. Nach WCAG 2.2 (Definition
-     „contrast ratio“, Note 5) zählt ein schmaler Umriss zum Buchstaben: Umriss
-     gegen Gold 6,8–13,7:1, Weiß gegen Umriss 16,8:1. Der Umriss liegt außen
-     (text-shadow), damit die dünne Supreme Regular bei 12–14 px nicht
-     zuläuft; -webkit-text-stroke würde ihn halb in die Glyphe legen.
+   - Schrift in Dark und Light dunkel #2a1a04: 6,8–12,6:1 (Dark) bzw.
+     6,8–13,7:1 (Light) auf jeder Goldstufe. Weiße Schrift mit Umriss war bei
+     12–14 px in Supreme Regular unruhig (Entscheidung Kodini, 2026-12-13);
+     die Umriss-Tokens bleiben als Schalter und stehen auf none.
    - Rahmen #7a5218 hebt die Fläche auf hellen Seiten ab (WCAG 1.4.11).
    - Fokus: 2-px-Rahmen mit 2 px Abstand (Dark #69dce8, Light #0b5cad), ≥ 5,8:1
      gegen Seite und Konsole; als outline, damit er auch im Kontrastmodus

@@ -247,7 +247,7 @@
       "goldBtnText": {
         "$type": "color",
         "$value": "#2a1a04",
-        "$description": "Hellgoldene Buttons: Schrift (Dark dunkel, Light weiß mit Umriss)",
+        "$description": "Hellgoldene Buttons: Schrift #2a1a04 in Dark und Light (6,8–13,7:1)",
         "$extensions": { "css": "--ds-gold-btn-text" }
       },
       "goldBtnOutline": {
@@ -537,8 +537,8 @@
       },
       "goldBtnText": {
         "$type": "color",
-        "$value": "#ffffff",
-        "$description": "Hellgoldene Buttons: Schrift (Dark dunkel, Light weiß mit Umriss)",
+        "$value": "#2a1a04",
+        "$description": "Hellgoldene Buttons: Schrift #2a1a04 in Dark und Light (6,8–13,7:1)",
         "$extensions": { "css": "--ds-gold-btn-text" }
       },
       "goldBtnOutline": {
@@ -699,13 +699,13 @@
       "goldBtnTextOutline": {
         "$type": "shadow",
         "$value": "none",
-        "$description": "Light: 1-px-Umriss der Schrift außen (text-shadow), Dark: keiner",
+        "$description": "Kein Umriss (Schrift in Dark und Light dunkel); Token bleibt als Schalter",
         "$extensions": { "css": "--ds-gold-btn-text-outline" }
       },
       "goldBtnIconOutline": {
         "$type": "filter",
         "$value": "none",
-        "$description": "Light: 1-px-Umriss der Icons (drop-shadow), Dark: keiner",
+        "$description": "Kein Icon-Umriss (Icons dunkel); Token bleibt als Schalter",
         "$extensions": { "css": "--ds-gold-btn-icon-outline" }
       }
     },
@@ -814,14 +814,14 @@
       },
       "goldBtnTextOutline": {
         "$type": "shadow",
-        "$value": "-1px -1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px 0 0 #2a1a04, 1px 0 0 #2a1a04, -1px 1px 0 #2a1a04, 0 1px 0 #2a1a04, 1px 1px 0 #2a1a04",
-        "$description": "Light: 1-px-Umriss der Schrift außen (text-shadow), Dark: keiner",
+        "$value": "none",
+        "$description": "Kein Umriss (Schrift in Dark und Light dunkel); Token bleibt als Schalter",
         "$extensions": { "css": "--ds-gold-btn-text-outline" }
       },
       "goldBtnIconOutline": {
         "$type": "filter",
-        "$value": "drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04) drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04)",
-        "$description": "Light: 1-px-Umriss der Icons (drop-shadow), Dark: keiner",
+        "$value": "none",
+        "$description": "Kein Icon-Umriss (Icons dunkel); Token bleibt als Schalter",
         "$extensions": { "css": "--ds-gold-btn-icon-outline" }
       }
     }

@@ -280,9 +280,8 @@ describe('Hellgoldene Buttons (WCAG 1.4.3 / 1.4.11)', () => {
   ] as const)('%s: jede Goldstufe (Ruhe, Hover, gedrückt) hält ≥ 6,8:1', (_name, block) => {
     const stops = goldStops(block)
     expect(stops).toHaveLength(8)
-    // Dark: dunkle Schrift auf Gold. Light: Umriss gegen Gold (WCAG 2.2, Note 5 zu
-    // „contrast ratio“: ein schmaler Umriss zählt zum Buchstaben).
-    const ink = block === rootBlock ? block['--ds-gold-btn-text'] : block['--ds-gold-btn-outline']
+    // Dunkle Schrift auf Gold in Dark und Light
+    const ink = block['--ds-gold-btn-text']
     expect(ink).toBe('#2a1a04')
     const failures = stops
       .map((stop) => [stop, contrastRatio(ink ?? '', stop)] as const)
@@ -291,12 +290,12 @@ describe('Hellgoldene Buttons (WCAG 1.4.3 / 1.4.11)', () => {
     expect(failures).toEqual([])
   })
 
-  it('light: weiße Schrift mit Umriss, Weiß gegen Umriss ≥ 16:1', () => {
-    expect(lightBlock['--ds-gold-btn-text']).toBe('#ffffff')
-    expect(lightBlock['--ds-gold-btn-text-outline']).toContain('#2a1a04')
-    expect(lightBlock['--ds-gold-btn-icon-outline']).toContain('#2a1a04')
-    expect(rootBlock['--ds-gold-btn-text-outline']).toBe('none')
-    expect(contrastRatio('#ffffff', lightBlock['--ds-gold-btn-outline'] ?? '')).toBeGreaterThan(16)
+  it('Dark und Light: dunkle Schrift ohne Umriss (Lesbarkeit bei 12–14 px)', () => {
+    for (const block of [rootBlock, lightBlock, dataThemeLightBlock]) {
+      expect(block['--ds-gold-btn-text']).toBe('#2a1a04')
+      expect(block['--ds-gold-btn-text-outline']).toBe('none')
+      expect(block['--ds-gold-btn-icon-outline']).toBe('none')
+    }
   })
 
   it('light: Rahmen hebt die Goldfläche von jeder hellen Fläche ab (3:1, Seite ≥ 6,3:1)', () => {

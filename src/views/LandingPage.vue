@@ -192,23 +192,11 @@
     justify-content: center;
     height: var(--ds-control-lg);
     padding: 0 var(--ds-space-5);
-    background: var(--ds-accent-fill-grad);
-    color: var(--ds-on-accent);
     border-radius: var(--ds-radius-md);
     font-size: var(--ds-text-lg);
     font-weight: var(--ds-weight-semibold);
     text-decoration: none;
     transition: background-color var(--ds-duration) var(--ds-ease);
-  }
-
-  .btn-hero:hover {
-    background: var(--ds-accent-fill-grad-hover);
-    color: var(--ds-on-accent);
-  }
-
-  .btn-hero:focus-visible {
-    outline: none;
-    box-shadow: var(--ds-focus-ring);
   }
 
   /* Hero-Bild: nie größer als intrinsisch (800 px), skaliert mobil auf Containerbreite.

@@ -64,6 +64,7 @@
       <button
         class="pb-icon-btn"
         :class="{ 'pb-icon-btn--active': store.playbackMode === 'processed' }"
+        :aria-pressed="store.playbackMode === 'processed'"
         :disabled="!track || !track.processed"
         :title="sourceTitle"
         @click="toggleSource"
@@ -75,6 +76,7 @@
       <button
         class="pb-icon-btn"
         :class="{ 'pb-icon-btn--active': loop }"
+        :aria-pressed="loop"
         :disabled="!track"
         :title="t('app.loop')"
         @click="loop = !loop"
@@ -363,8 +365,6 @@
     width: var(--ds-control-md);
     height: var(--ds-control-md);
     border: var(--ds-border-width) solid var(--ds-border);
-    background: var(--ds-surface-2);
-    color: var(--ds-text);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -383,45 +383,15 @@
 
   .pb-icon-btn {
     border-radius: var(--ds-radius-md);
-    color: var(--ds-text-2);
-  }
-
-  .pb-btn:hover:not(:disabled),
-  .pb-icon-btn:hover:not(:disabled) {
-    background: var(--ds-surface-3);
-    color: var(--ds-text);
-  }
-
-  .pb-btn:focus-visible,
-  .pb-icon-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--ds-focus-ring);
   }
 
   .pb-btn--play {
     width: var(--ds-control-lg);
     height: var(--ds-control-lg);
-    background: var(--ds-accent-fill-grad);
-    color: var(--ds-on-accent);
-    border-color: var(--ds-accent-fill);
-  }
-
-  .pb-btn--play:hover:not(:disabled) {
-    background: var(--ds-accent-fill-grad-hover);
-    border-color: var(--ds-accent-fill-hover);
-    color: var(--ds-on-accent);
-  }
-
-  .pb-icon-btn--active,
-  .pb-icon-btn--active:hover:not(:disabled) {
-    background: var(--ds-accent-soft);
-    color: var(--ds-accent);
-    border-color: var(--ds-accent);
   }
 
   .pb-btn:disabled,
   .pb-icon-btn:disabled {
-    opacity: 0.45;
     cursor: not-allowed;
   }
 

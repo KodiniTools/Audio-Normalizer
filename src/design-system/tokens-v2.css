@@ -93,6 +93,25 @@
   --ds-console-disabled-text: #b4bcc8;
   --ds-console-scheme: dark;
 
+  /* Hellgoldene Buttons (alle Buttons, Links im Button-Look): Dark dunkle Schrift #2a1a04
+     (6,8–12,6:1 auf jeder Stufe). Light: weiße Schrift mit 1-px-Umriss #2a1a04 (Umriss gegen
+     Gold 6,8–13,7:1, Weiß gegen Umriss 16,8:1), Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
+  --ds-gold-btn-text: #2a1a04;
+  --ds-gold-btn-outline: #2a1a04;
+  --ds-gold-btn-border: #7a5218;
+  --ds-gold-btn-focus: #69dce8;
+  --ds-gold-btn-pill-bg: #2a1a04;
+  --ds-gold-btn-pill-text: #f7dca0;
+  --ds-gold-btn-disabled-bg: #2a2c31;
+  --ds-gold-btn-disabled-text: #b4bcc8;
+  --ds-gold-btn-disabled-border: #5a5f69;
+  --ds-gold-btn-bg: linear-gradient(180deg, #f7dca0 0%, #e2b56a 55%, #d09c50 100%);
+  --ds-gold-btn-bg-hover: linear-gradient(180deg, #fbe6b8 0%, #e9c27c 55%, #d8a650 100%);
+  --ds-gold-btn-bg-active: linear-gradient(180deg, #d09c50 0%, #e2b56a 100%);
+  --ds-gold-btn-selected: inset 0 0 0 2px #2a1a04;
+  --ds-gold-btn-text-outline: none;
+  --ds-gold-btn-icon-outline: none;
+
   /* === Typografie === */
   --ds-font-sans: 'Supreme', sans-serif;
   --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -228,6 +247,28 @@
   --ds-console-shadow:
     0 24px 48px -24px rgba(40, 30, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --ds-console-scheme: light;
+
+  /* Hellgoldene Buttons: weiße Schrift mit 1-px-Umriss #2a1a04 (WCAG 2.2, Note 5 zu
+     „contrast ratio“: ein schmaler Umriss zählt zum Buchstaben). Umriss gegen jede Goldstufe
+     6,8–13,7:1, Weiß gegen Umriss 16,8:1, Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
+  --ds-gold-btn-text: #ffffff;
+  --ds-gold-btn-outline: #2a1a04;
+  --ds-gold-btn-border: #7a5218;
+  --ds-gold-btn-focus: #0b5cad;
+  --ds-gold-btn-pill-bg: #2a1a04;
+  --ds-gold-btn-pill-text: #f7dca0;
+  --ds-gold-btn-disabled-bg: #ebe8e1;
+  --ds-gold-btn-disabled-text: #4d566a;
+  --ds-gold-btn-disabled-border: #8a8476;
+  --ds-gold-btn-bg: linear-gradient(180deg, #fbe6b8 0%, #e9c27c 55%, #d09c50 100%);
+  --ds-gold-btn-bg-hover: linear-gradient(180deg, #fdebc6 0%, #ecc985 55%, #d8a650 100%);
+  --ds-gold-btn-bg-active: linear-gradient(180deg, #d09c50 0%, #e2b56a 100%);
+  --ds-gold-btn-selected: inset 0 0 0 2px #2a1a04;
+  --ds-gold-btn-text-outline:
+    -1px -1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px 0 0 #2a1a04, 1px 0 0 #2a1a04,
+    -1px 1px 0 #2a1a04, 0 1px 0 #2a1a04, 1px 1px 0 #2a1a04;
+  --ds-gold-btn-icon-outline: drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04)
+    drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04);
 }
 
 /* === Light (SSI-Partials, spiegelt .light-theme vollständig) === */
@@ -298,4 +339,26 @@
   --ds-console-shadow:
     0 24px 48px -24px rgba(40, 30, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --ds-console-scheme: light;
+
+  /* Hellgoldene Buttons: weiße Schrift mit 1-px-Umriss #2a1a04 (WCAG 2.2, Note 5 zu
+     „contrast ratio“: ein schmaler Umriss zählt zum Buchstaben). Umriss gegen jede Goldstufe
+     6,8–13,7:1, Weiß gegen Umriss 16,8:1, Rahmen #7a5218 gegen helle Flächen 5,5–6,9:1 (Seite 6,3:1). */
+  --ds-gold-btn-text: #ffffff;
+  --ds-gold-btn-outline: #2a1a04;
+  --ds-gold-btn-border: #7a5218;
+  --ds-gold-btn-focus: #0b5cad;
+  --ds-gold-btn-pill-bg: #2a1a04;
+  --ds-gold-btn-pill-text: #f7dca0;
+  --ds-gold-btn-disabled-bg: #ebe8e1;
+  --ds-gold-btn-disabled-text: #4d566a;
+  --ds-gold-btn-disabled-border: #8a8476;
+  --ds-gold-btn-bg: linear-gradient(180deg, #fbe6b8 0%, #e9c27c 55%, #d09c50 100%);
+  --ds-gold-btn-bg-hover: linear-gradient(180deg, #fdebc6 0%, #ecc985 55%, #d8a650 100%);
+  --ds-gold-btn-bg-active: linear-gradient(180deg, #d09c50 0%, #e2b56a 100%);
+  --ds-gold-btn-selected: inset 0 0 0 2px #2a1a04;
+  --ds-gold-btn-text-outline:
+    -1px -1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px 0 0 #2a1a04, 1px 0 0 #2a1a04,
+    -1px 1px 0 #2a1a04, 0 1px 0 #2a1a04, 1px 1px 0 #2a1a04;
+  --ds-gold-btn-icon-outline: drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04)
+    drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04);
 }

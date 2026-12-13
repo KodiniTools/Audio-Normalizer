@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Hellgoldene Buttons (Startseite, App, Anleitung, Blog)
+   --------------------------------------------------------------------------
+   Einzige Quelle für Farbe, Zustände und Fokus aller Buttons und Links im
+   Button-Look. Die Komponenten und Etappen-Dateien setzen nur noch Maße.
+   Werte ausschließlich aus den Tokens --ds-gold-btn-* (tokens-v2.css):
+
+   - Dark: dunkle Schrift #2a1a04, 6,8–12,6:1 auf jeder Goldstufe.
+   - Light: weiße Schrift mit 1-px-Umriss #2a1a04. Nach WCAG 2.2 (Definition
+     „contrast ratio“, Note 5) zählt ein schmaler Umriss zum Buchstaben: Umriss
+     gegen Gold 6,8–13,7:1, Weiß gegen Umriss 16,8:1. Der Umriss liegt außen
+     (text-shadow), damit die dünne Supreme Regular bei 12–14 px nicht
+     zuläuft; -webkit-text-stroke würde ihn halb in die Glyphe legen.
+   - Rahmen #7a5218 hebt die Fläche auf hellen Seiten ab (WCAG 1.4.11).
+   - Fokus: 2-px-Rahmen mit 2 px Abstand (Dark #69dce8, Light #0b5cad), ≥ 5,8:1
+     gegen Seite und Konsole; als outline, damit er auch im Kontrastmodus
+     von Windows sichtbar bleibt.
+   - Ausgewählte Umschalter (Schleife, bearbeitete Fassung, laufender Titel):
+     gedrückte Stufe plus 2-px-Innenrahmen #2a1a04 (≥ 6,8:1), dazu aria-pressed.
+   - Gesperrt: ruhige Fläche ohne Gold, Schrift ≥ 4,5:1, kein Umriss.
+
+   Die ID #app sticht die Komponentenstile und die Etappen-Dateien aus, ohne
+   !important. Nicht betroffen: Navigations-Tabs, FAQ-Zeilen, Verlaufseinträge
+   und Toasts (keine Buttons im Sinne der Gestaltung).
+   ========================================================================== */
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  ) {
+  border: var(--ds-border-width) solid var(--ds-gold-btn-border);
+  background: var(--ds-gold-btn-bg);
+  color: var(--ds-gold-btn-text);
+  text-shadow: var(--ds-gold-btn-text-outline);
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Beschriftung, Icons und Metazeilen im Button erben die Button-Schrift */
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  )
+  :where(*) {
+  color: inherit;
+}
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  )
+  svg {
+  filter: var(--ds-gold-btn-icon-outline);
+}
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  ):hover:not(:disabled) {
+  border-color: var(--ds-gold-btn-border);
+  background: var(--ds-gold-btn-bg-hover);
+  color: var(--ds-gold-btn-text);
+}
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  ):active:not(:disabled) {
+  background: var(--ds-gold-btn-bg-active);
+}
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  ):is(.pb-icon-btn--active, .play-btn--active, [aria-pressed='true']):not(:disabled) {
+  background: var(--ds-gold-btn-bg-active);
+  box-shadow: var(--ds-gold-btn-selected);
+}
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  ):focus-visible {
+  outline: 2px solid var(--ds-gold-btn-focus);
+  outline-offset: 2px;
+}
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  ):disabled {
+  border-color: var(--ds-gold-btn-disabled-border);
+  background: var(--ds-gold-btn-disabled-bg);
+  color: var(--ds-gold-btn-disabled-text);
+  text-shadow: none;
+  cursor: not-allowed;
+}
+
+#app
+  :is(
+    .btn,
+    .chip,
+    .preset-btn,
+    .pb-btn,
+    .pb-icon-btn,
+    .play-btn,
+    .remove-btn,
+    .item-btn,
+    .hdr-btn,
+    .btn-hero,
+    .blog-open,
+    .back-link
+  ):disabled
+  svg {
+  filter: none;
+}
+
+/* Zähl-Pill (Export, Verlauf): dunkle Pill mit hellgoldener Ziffer, 12,6:1 */
+#app :is(.btn, .chip) .count-pill {
+  background: var(--ds-gold-btn-pill-bg);
+  color: var(--ds-gold-btn-pill-text);
+  text-shadow: none;
+}

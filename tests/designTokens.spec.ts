@@ -79,6 +79,8 @@ const LOCAL_VARS = new Set(['--toast-accent', '--pb-progress'])
 const LAYOUT_FILE = join('src', 'assets', 'kodini-layout-stage1.css')
 /** Konsole der App-Ansicht (Look des MP3 Konverters): eigene Schatten und der Radius xl. */
 const CONSOLE_FILE = join('src', 'assets', 'kodini-console-stage5.css')
+/** Hellgoldene Buttons: einzige Quelle für Farbe, Zustände und Fokus aller Buttons. */
+const GOLD_BUTTONS_FILE = join('src', 'assets', 'kodini-buttons-gold.css')
 const CONSOLE_SHADOWS = new Set(['var(--ds-console-shadow)', 'var(--ds-console-inset)'])
 /** Lokale Layout-Hilfsvariablen der Etappe-1-Datei (Breite, Seitenabstand). */
 const LAYOUT_VARS = new Set(['--normalizer-layout-width', '--normalizer-gutter'])
@@ -147,7 +149,12 @@ describe('Farben und Effekte', () => {
     const offenders = declarations.filter(
       (d) =>
         d.property === 'backdrop-filter' ||
-        (d.property === 'filter' && !d.value.includes('saturate(100%)')),
+        (d.property === 'filter' &&
+          !d.value.includes('saturate(100%)') &&
+          !(
+            d.file === GOLD_BUTTONS_FILE &&
+            /^(?:var\(--ds-gold-btn-icon-outline\)|none)$/.test(d.value)
+          )),
     )
     expect(offenders.map(show)).toEqual([])
   })
@@ -157,6 +164,7 @@ describe('Farben und Effekte', () => {
       'var(--ds-shadow-overlay)',
       'var(--ds-focus-ring)',
       'inset 0 0 0 2px var(--ds-accent)',
+      'var(--ds-gold-btn-selected)',
       'none',
     ])
     const offenders = declarations.filter(
@@ -324,8 +332,9 @@ describe('UI-Schrift Supreme', () => {
 
   it('markiert die aktive Sprache der SSI-Navigation nach den pauschalen Partial-Regeln', () => {
     const rule = stylesCss.match(/[^{}]*\.global-nav-lang-btn\.active\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(rule).toContain('background: var(--ds-accent-fill-grad) !important')
-    expect(rule).toContain('color: var(--ds-on-accent) !important')
+    expect(rule).toContain('background: var(--ds-gold-btn-bg) !important')
+    expect(rule).toContain('color: var(--ds-gold-btn-text) !important')
+    expect(rule).toContain('text-shadow: var(--ds-gold-btn-text-outline) !important')
     // Gleicher Vorspann wie die Textfarben-Regel der Partials, sonst verliert die Markierung.
     expect(rule).toContain(':not(#app):not(script)')
     const generic = stylesCss.lastIndexOf('color: var(--ds-text) !important')

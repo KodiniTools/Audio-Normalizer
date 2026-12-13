@@ -82,8 +82,6 @@
     padding: 0 var(--ds-space-3);
     border-radius: var(--ds-radius-md);
     border: var(--ds-border-width) solid var(--ds-border);
-    background: var(--ds-surface-2);
-    color: var(--ds-text);
     font: inherit;
     cursor: pointer;
     transition:
@@ -93,18 +91,7 @@
     min-width: 0;
   }
 
-  .preset-btn:not(.preset-btn--disabled):hover {
-    border-color: var(--ds-accent);
-    background: var(--ds-accent-soft);
-  }
-
-  .preset-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--ds-focus-ring);
-  }
-
   .preset-btn--disabled {
-    opacity: 0.45;
     cursor: not-allowed;
   }
 

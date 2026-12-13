@@ -211,31 +211,11 @@
   justify-content: center;
 }
 
-/* ---------- Konsolen-Buttons (alle außer der goldenen Primäraktion) ---------- */
-#app .audio-app.console-look .console :is(.btn:not(.btn--primary), .chip, .preset-btn) {
+/* ---------- Konsolen-Buttons: nur Maße. Farben, Zustände und Fokus aller Buttons
+   kommen hellgold aus kodini-buttons-gold.css. ---------- */
+#app .audio-app.console-look .console :is(.btn, .chip, .preset-btn) {
   min-height: var(--ds-control-lg);
-  border: var(--ds-border-width) solid var(--ds-console-control-border);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-console-btn);
-  color: var(--ds-console-text);
-  box-shadow: var(--ds-console-inset);
-}
-
-#app
-  .audio-app.console-look
-  .console
-  :is(.btn:not(.btn--primary), .chip, .preset-btn):hover:not(:disabled) {
-  border-color: var(--ds-console-hover);
-  background: var(--ds-console-btn-hover);
-  color: var(--ds-console-text);
-}
-
-#app .audio-app.console-look .console :is(.btn, .chip, .preset-btn):disabled {
-  opacity: 0.5;
-}
-
-#app .audio-app.console-look .console .btn--primary {
-  min-height: var(--ds-control-lg);
 }
 
 /* ---------- Zielwerte ---------- */
@@ -305,18 +285,6 @@
 
 #app .audio-app.console-look .console .preset-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
-}
-
-#app .audio-app.console-look .console .preset-name {
-  color: var(--ds-console-text);
-}
-
-#app .audio-app.console-look .console :is(.preset-icon, .preset-btn:hover .preset-icon) {
-  color: var(--ds-console-gold);
-}
-
-#app .audio-app.console-look .console .preset-meta {
-  color: var(--ds-console-muted);
 }
 
 #app .audio-app.console-look .console .chip {
@@ -424,39 +392,20 @@
   color: var(--ds-console-success);
 }
 
-#app .audio-app.console-look .player-bar :is(.pb-cover, .pb-btn, .pb-icon-btn) {
+#app .audio-app.console-look .player-bar .pb-cover {
   border: var(--ds-border-width) solid var(--ds-console-control-border);
   border-radius: var(--ds-radius-md);
   background: var(--ds-console-btn);
-  color: var(--ds-console-text);
+  color: var(--ds-console-gold);
   box-shadow: var(--ds-console-inset);
 }
 
-#app .audio-app.console-look .player-bar .pb-cover {
-  color: var(--ds-console-gold);
+/* Transport- und Umschalt-Buttons: hellgold aus kodini-buttons-gold.css, hier nur die Form */
+#app .audio-app.console-look .player-bar :is(.pb-btn, .pb-icon-btn) {
+  border-radius: var(--ds-radius-md);
 }
 
-#app .audio-app.console-look .player-bar :is(.pb-btn, .pb-icon-btn):hover:not(:disabled) {
-  border-color: var(--ds-console-hover);
-  background: var(--ds-console-btn-hover);
-  color: var(--ds-console-text);
-}
-
-#app .audio-app.console-look .player-bar .pb-icon-btn--active,
-#app .audio-app.console-look .player-bar .pb-icon-btn--active:hover:not(:disabled) {
-  border-color: var(--ds-console-gold);
-  color: var(--ds-console-gold);
-}
-
-/* Play als goldener Reglerknopf mit dunklem Icon */
-#app .audio-app.console-look .player-bar .pb-btn--play,
-#app .audio-app.console-look .player-bar .pb-btn--play:hover:not(:disabled) {
-  border-color: var(--ds-console-knob-border);
-  background: var(--ds-console-knob);
-  color: var(--ds-console-on-knob);
-}
-
-#app .audio-app.console-look .player-bar :is(.pb-btn, .pb-icon-btn, .pb-range):disabled {
+#app .audio-app.console-look .player-bar .pb-range:disabled {
   opacity: 0.5;
 }
 
@@ -498,47 +447,15 @@
   }
 }
 
-/* ---------- Light-Modus: Bedienelemente nach WCAG AA ----------
- * Im Dark-Modus bleiben gesperrte Elemente wie bisher halb transparent. Im Light-Modus
- * würde die Deckkraft Text unter 4,5:1 drücken; dort tragen sie stattdessen eine
- * eigene ruhige Fläche mit lesbarer Schrift (--ds-console-disabled-*). */
-/* Aktive Buttons der Seitenspalte: weiße Fläche mit kräftigem Rahmen (3:1),
-   damit sie sich klar von gesperrten unterscheiden */
-:root[data-theme='light']
-  #app
-  .audio-app.console-look
-  .side
-  .btn:not(.btn--primary):not(:disabled) {
-  border-color: var(--ds-console-control-border);
-  background: var(--ds-surface-1);
-}
-
-:root[data-theme='light']
-  #app
-  .audio-app.console-look
-  .side
-  .btn:not(.btn--primary):not(:disabled):hover {
-  border-color: var(--ds-console-hover);
-  background: var(--ds-surface-2);
-}
-
-:root[data-theme='light']
-  #app
-  .audio-app.console-look
-  :is(.btn, .chip, .preset-btn, .pb-btn, .pb-icon-btn, .ctrl-input, .ctrl-select):disabled {
+/* ---------- Light-Modus: Eingabefelder nach WCAG AA ----------
+ * Gesperrte Felder tragen im Light-Modus statt Deckkraft eine eigene ruhige Fläche mit
+ * lesbarer Schrift (--ds-console-disabled-*). Gesperrte Buttons regelt kodini-buttons-gold.css. */
+:root[data-theme='light'] #app .audio-app.console-look :is(.ctrl-input, .ctrl-select):disabled {
   border-color: var(--ds-console-border);
   background: var(--ds-console-disabled-bg);
   color: var(--ds-console-disabled-text);
   box-shadow: none;
   opacity: 1;
-}
-
-:root[data-theme='light']
-  #app
-  .audio-app.console-look
-  :disabled
-  :is(.preset-name, .preset-meta, .preset-icon) {
-  color: var(--ds-console-disabled-text);
 }
 
 /* ---------- Responsiv ---------- */

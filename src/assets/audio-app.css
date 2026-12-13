@@ -57,26 +57,14 @@
   align-items: center;
   height: var(--ds-control-sm);
   padding: 0 var(--ds-space-3);
-  background: var(--ds-surface-2);
   border: var(--ds-border-width) solid var(--ds-border-strong);
   border-radius: var(--ds-radius-sm);
-  color: var(--ds-text);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-medium);
   text-decoration: none;
   transition:
     background-color var(--ds-duration) var(--ds-ease),
     color var(--ds-duration) var(--ds-ease);
-}
-
-.audio-app .back-link:hover {
-  background: var(--ds-surface-3);
-  color: var(--ds-text);
-}
-
-.audio-app .back-link:focus-visible {
-  outline: none;
-  box-shadow: var(--ds-focus-ring);
 }
 
 .audio-app .header-titles {
@@ -469,10 +457,8 @@
 .audio-app .chip {
   height: var(--ds-control-sm);
   padding: 0 var(--ds-space-3);
-  background: var(--ds-surface-2);
   border: var(--ds-border-width) solid var(--ds-border);
   border-radius: var(--ds-radius-full);
-  color: var(--ds-text-2);
   font: inherit;
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-medium);
@@ -484,19 +470,7 @@
   white-space: nowrap;
 }
 
-.audio-app .chip:hover:not(:disabled) {
-  border-color: var(--ds-accent);
-  color: var(--ds-text);
-  background: var(--ds-accent-soft);
-}
-
-.audio-app .chip:focus-visible {
-  outline: none;
-  box-shadow: var(--ds-focus-ring);
-}
-
 .audio-app .chip:disabled {
-  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -544,12 +518,6 @@
   font-size: var(--ds-text-xs);
   font-weight: var(--ds-weight-bold);
   line-height: 1.5;
-}
-
-/* On the gold primary button the pill sits on the accent fill. */
-.audio-app .btn--primary .count-pill {
-  background: var(--ds-on-accent);
-  color: var(--ds-accent-fill);
 }
 
 .audio-app .selection-hint {
@@ -615,8 +583,6 @@
   padding: 0 var(--ds-space-4);
   border: var(--ds-border-width) solid transparent;
   border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-2);
-  color: var(--ds-text);
   font: inherit;
   font-size: var(--ds-text-md);
   font-weight: var(--ds-weight-medium);
@@ -630,11 +596,6 @@
   text-decoration: none;
 }
 
-.audio-app .btn:focus-visible {
-  outline: none;
-  box-shadow: var(--ds-focus-ring);
-}
-
 .audio-app .btn--sm {
   height: var(--ds-control-sm);
   padding: 0 var(--ds-space-3);
@@ -642,42 +603,12 @@
   font-size: var(--ds-text-sm);
 }
 
-/* Primary: the only gold fill. */
+/* Colours, states and focus of every button: kodini-buttons-gold.css */
 .audio-app .btn--primary {
-  background: var(--ds-accent-fill-grad);
-  color: var(--ds-on-accent);
   font-weight: var(--ds-weight-semibold);
-}
-.audio-app .btn--primary:hover:not(:disabled) {
-  background: var(--ds-accent-fill-grad-hover);
-}
-
-/* Secondary (named --accent / --ghost / --send in the templates). */
-.audio-app .btn--accent,
-.audio-app .btn--ghost,
-.audio-app .btn--send {
-  background: var(--ds-surface-2);
-  color: var(--ds-text);
-  border-color: var(--ds-border-strong);
-}
-.audio-app .btn--accent:hover:not(:disabled),
-.audio-app .btn--ghost:hover:not(:disabled),
-.audio-app .btn--send:hover:not(:disabled) {
-  background: var(--ds-surface-3);
-}
-
-/* Destructive: text-based on a flat surface. */
-.audio-app .btn--danger {
-  background: transparent;
-  color: var(--ds-danger);
-  border-color: var(--ds-border);
-}
-.audio-app .btn--danger:hover:not(:disabled) {
-  background: var(--ds-surface-2);
 }
 
 .audio-app .btn:disabled {
-  opacity: 0.45;
   cursor: not-allowed;
 }
 

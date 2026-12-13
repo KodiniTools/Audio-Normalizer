@@ -1,5 +1,5 @@
 <template>
-  <div class="guide-page">
+  <div class="guide-page console-look">
     <HeroNav />
 
     <header class="guide-intro">
@@ -264,6 +264,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import '../assets/kodini-guide-console.css'
   import { useI18n } from '../composables/useI18n'
   import {
     HelpCircle,

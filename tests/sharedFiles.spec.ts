@@ -6,7 +6,9 @@ vi.mock('../src/utils/sharedFileRepository', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../src/utils/sharedFileRepository')>()
   return {
     ...actual,
-    getSharedFiles: vi.fn(async () => [{ name: 'clip.wav', blob: new Blob(['x']), source: 'audio-cutter' }]),
+    getSharedFiles: vi.fn(async () => [
+      { name: 'clip.wav', blob: new Blob(['x']), source: 'audio-cutter' },
+    ]),
     clearSharedFiles: vi.fn(async () => {}),
   }
 })
@@ -17,7 +19,9 @@ import { clearSharedFiles, isReceivableSource } from '../src/utils/sharedFileRep
 const t = (key: string, values: Record<string, unknown> = {}) => `${key}|${JSON.stringify(values)}`
 
 function setup(source: string | undefined) {
-  const route = reactive({ query: source ? { source } : {} }) as unknown as RouteLocationNormalizedLoaded
+  const route = reactive({
+    query: source ? { source } : {},
+  }) as unknown as RouteLocationNormalizedLoaded
   const router = { isReady: () => Promise.resolve() } as unknown as Router
   const handle = vi.fn(async (records: unknown[]) => ({ processed: records.length, errors: 0 }))
   const { sharedBanner } = useSharedFiles(handle as never, t, route, router)

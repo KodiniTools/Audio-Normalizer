@@ -35,8 +35,6 @@
     height: var(--ds-control-md);
     border-radius: var(--ds-radius-md);
     border: var(--ds-border-width) solid var(--ds-border-strong);
-    background: var(--ds-surface-2);
-    color: var(--ds-text);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -50,15 +48,6 @@
     flex-shrink: 0;
     padding: 0;
     line-height: 1;
-  }
-
-  .hdr-btn:hover {
-    background: var(--ds-surface-3);
-  }
-
-  .hdr-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--ds-focus-ring);
   }
 
   @media (pointer: coarse) {

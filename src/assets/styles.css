@@ -214,8 +214,8 @@ body
   color: var(--ds-accent) !important;
 }
 
-/* Aktive Sprache im Umschalter der SSI-Navigation: dunkles Gold mit weißer Schrift,
-   wie der Primär-Button und wie im Playlist Generator. Die Regeln oben nehmen jedem
+/* Aktive Sprache im Umschalter der SSI-Navigation: hellgold wie alle Buttons
+   (kodini-buttons-gold.css), Dark mit dunkler Schrift, Light weiß mit Umriss. Die Regeln oben nehmen jedem
    Element der Partials den Hintergrund und erzwingen die Textfarbe; ohne diese Ausnahme
    bleibt die .active-Markierung des Partials unsichtbar. Gleicher Selektor-Vorspann wie
    die Textfarben-Regel (gleiche Spezifität, steht danach und gewinnt). */
@@ -224,8 +224,9 @@ body
     [id*='cookie']
   )
   .global-nav-lang-btn.active {
-  background: var(--ds-accent-fill-grad) !important;
-  color: var(--ds-on-accent) !important;
+  background: var(--ds-gold-btn-bg) !important;
+  color: var(--ds-gold-btn-text) !important;
+  text-shadow: var(--ds-gold-btn-text-outline) !important;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────

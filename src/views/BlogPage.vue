@@ -111,24 +111,12 @@
     flex-shrink: 0;
     height: var(--ds-control-md);
     padding: 0 var(--ds-space-3);
-    background: var(--ds-surface-2);
     border: var(--ds-border-width) solid var(--ds-border-strong);
     border-radius: var(--ds-radius-md);
-    color: var(--ds-text);
     font-size: var(--ds-text-sm);
     font-weight: var(--ds-weight-medium);
     text-decoration: none;
     transition: background-color var(--ds-duration) var(--ds-ease);
-  }
-
-  .blog-open:hover {
-    background: var(--ds-surface-3);
-    color: var(--ds-text);
-  }
-
-  .blog-open:focus-visible {
-    outline: none;
-    box-shadow: var(--ds-focus-ring);
   }
 
   .blog-frame-wrap {

@@ -246,8 +246,6 @@
     height: var(--ds-control-sm);
     border-radius: 50%;
     border: var(--ds-border-width) solid var(--ds-border-strong);
-    background: var(--ds-surface-2);
-    color: var(--ds-text);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -257,24 +255,6 @@
     transition:
       background-color var(--ds-duration) var(--ds-ease),
       border-color var(--ds-duration) var(--ds-ease);
-  }
-
-  .play-btn:hover {
-    background: var(--ds-surface-3);
-  }
-
-  .play-btn--active,
-  .play-btn--active:hover {
-    background: var(--ds-accent-fill-grad);
-    color: var(--ds-on-accent);
-    border-color: var(--ds-accent-fill);
-  }
-
-  .play-btn:focus-visible,
-  .remove-btn:focus-visible,
-  .item-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--ds-focus-ring);
   }
 
   .name-block {
@@ -378,8 +358,6 @@
     height: var(--ds-control-sm);
     border-radius: 50%;
     border: var(--ds-border-width) solid var(--ds-border);
-    background: transparent;
-    color: var(--ds-text-2);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -389,11 +367,6 @@
     transition:
       background-color var(--ds-duration) var(--ds-ease),
       color var(--ds-duration) var(--ds-ease);
-  }
-
-  .remove-btn:hover {
-    background: var(--ds-surface-2);
-    color: var(--ds-danger);
   }
 
   /* ── Row 2 ─────────────────────────────────────────── */
@@ -469,28 +442,6 @@
       background-color var(--ds-duration) var(--ds-ease),
       color var(--ds-duration) var(--ds-ease);
     white-space: nowrap;
-  }
-
-  .item-btn--accent,
-  .item-btn--reset,
-  .item-btn--export {
-    background: var(--ds-surface-2);
-    color: var(--ds-text);
-  }
-  .item-btn--reset {
-    color: var(--ds-text-2);
-  }
-  .item-btn--accent:hover,
-  .item-btn--reset:hover,
-  .item-btn--export:hover {
-    background: var(--ds-surface-3);
-    color: var(--ds-text);
-  }
-
-  /* Export is the row's own result action: the success colour marks it. */
-  .item-btn--export,
-  .item-btn--export:hover {
-    color: var(--ds-success);
   }
 
   .loudness-line {

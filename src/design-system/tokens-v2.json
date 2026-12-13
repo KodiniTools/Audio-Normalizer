@@ -243,6 +243,60 @@
         "$value": "#b4bcc8",
         "$description": "Gesperrte Bedienelemente im Light-Modus: Text und Icons, mindestens 4,5:1 auf ihrer Fläche",
         "$extensions": { "css": "--ds-console-disabled-text" }
+      },
+      "goldBtnText": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Hellgoldene Buttons: Schrift (Dark dunkel, Light weiß mit Umriss)",
+        "$extensions": { "css": "--ds-gold-btn-text" }
+      },
+      "goldBtnOutline": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Hellgoldene Buttons: 1-px-Umriss der weißen Schrift (Light)",
+        "$extensions": { "css": "--ds-gold-btn-outline" }
+      },
+      "goldBtnBorder": {
+        "$type": "color",
+        "$value": "#7a5218",
+        "$description": "Hellgoldene Buttons: Rahmen, hebt die Fläche auf hellen Seiten ab (1.4.11)",
+        "$extensions": { "css": "--ds-gold-btn-border" }
+      },
+      "goldBtnFocus": {
+        "$type": "color",
+        "$value": "#69dce8",
+        "$description": "Hellgoldene Buttons: Fokusrahmen mit 2 px Abstand (≥ 3:1 gegen die Umgebung)",
+        "$extensions": { "css": "--ds-gold-btn-focus" }
+      },
+      "goldBtnPillBg": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Zähl-Pill auf dem Goldbutton: Fläche",
+        "$extensions": { "css": "--ds-gold-btn-pill-bg" }
+      },
+      "goldBtnPillText": {
+        "$type": "color",
+        "$value": "#f7dca0",
+        "$description": "Zähl-Pill auf dem Goldbutton: Schrift",
+        "$extensions": { "css": "--ds-gold-btn-pill-text" }
+      },
+      "goldBtnDisabledBg": {
+        "$type": "color",
+        "$value": "#2a2c31",
+        "$description": "Gesperrter Button: ruhige Fläche statt Gold",
+        "$extensions": { "css": "--ds-gold-btn-disabled-bg" }
+      },
+      "goldBtnDisabledText": {
+        "$type": "color",
+        "$value": "#b4bcc8",
+        "$description": "Gesperrter Button: Schrift (≥ 4,5:1)",
+        "$extensions": { "css": "--ds-gold-btn-disabled-text" }
+      },
+      "goldBtnDisabledBorder": {
+        "$type": "color",
+        "$value": "#5a5f69",
+        "$description": "Gesperrter Button: Rahmen",
+        "$extensions": { "css": "--ds-gold-btn-disabled-border" }
       }
     },
     "light": {
@@ -480,6 +534,60 @@
         "$value": "#4d566a",
         "$description": "Gesperrte Bedienelemente im Light-Modus: Text und Icons, mindestens 4,5:1 auf ihrer Fläche",
         "$extensions": { "css": "--ds-console-disabled-text" }
+      },
+      "goldBtnText": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Hellgoldene Buttons: Schrift (Dark dunkel, Light weiß mit Umriss)",
+        "$extensions": { "css": "--ds-gold-btn-text" }
+      },
+      "goldBtnOutline": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Hellgoldene Buttons: 1-px-Umriss der weißen Schrift (Light)",
+        "$extensions": { "css": "--ds-gold-btn-outline" }
+      },
+      "goldBtnBorder": {
+        "$type": "color",
+        "$value": "#7a5218",
+        "$description": "Hellgoldene Buttons: Rahmen, hebt die Fläche auf hellen Seiten ab (1.4.11)",
+        "$extensions": { "css": "--ds-gold-btn-border" }
+      },
+      "goldBtnFocus": {
+        "$type": "color",
+        "$value": "#0b5cad",
+        "$description": "Hellgoldene Buttons: Fokusrahmen mit 2 px Abstand (≥ 3:1 gegen die Umgebung)",
+        "$extensions": { "css": "--ds-gold-btn-focus" }
+      },
+      "goldBtnPillBg": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Zähl-Pill auf dem Goldbutton: Fläche",
+        "$extensions": { "css": "--ds-gold-btn-pill-bg" }
+      },
+      "goldBtnPillText": {
+        "$type": "color",
+        "$value": "#f7dca0",
+        "$description": "Zähl-Pill auf dem Goldbutton: Schrift",
+        "$extensions": { "css": "--ds-gold-btn-pill-text" }
+      },
+      "goldBtnDisabledBg": {
+        "$type": "color",
+        "$value": "#ebe8e1",
+        "$description": "Gesperrter Button: ruhige Fläche statt Gold",
+        "$extensions": { "css": "--ds-gold-btn-disabled-bg" }
+      },
+      "goldBtnDisabledText": {
+        "$type": "color",
+        "$value": "#4d566a",
+        "$description": "Gesperrter Button: Schrift (≥ 4,5:1)",
+        "$extensions": { "css": "--ds-gold-btn-disabled-text" }
+      },
+      "goldBtnDisabledBorder": {
+        "$type": "color",
+        "$value": "#8a8476",
+        "$description": "Gesperrter Button: Rahmen",
+        "$extensions": { "css": "--ds-gold-btn-disabled-border" }
       }
     }
   },
@@ -563,6 +671,42 @@
         "$value": "dark",
         "$description": "Konsole: color-scheme für native Felder (Select, Scrollbar)",
         "$extensions": { "css": "--ds-console-scheme" }
+      },
+      "goldBtnBg": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #f7dca0 0%, #e2b56a 55%, #d09c50 100%)",
+        "$description": "Hellgoldene Buttons: Fläche, jede Stufe ≥ 6,8:1 zur Schrift bzw. zum Umriss",
+        "$extensions": { "css": "--ds-gold-btn-bg" }
+      },
+      "goldBtnBgHover": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #fbe6b8 0%, #e9c27c 55%, #d8a650 100%)",
+        "$description": "Hellgoldene Buttons :hover (heller)",
+        "$extensions": { "css": "--ds-gold-btn-bg-hover" }
+      },
+      "goldBtnBgActive": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #d09c50 0%, #e2b56a 100%)",
+        "$description": "Hellgoldene Buttons :active und ausgewählt (gedrückt)",
+        "$extensions": { "css": "--ds-gold-btn-bg-active" }
+      },
+      "goldBtnSelected": {
+        "$type": "shadow",
+        "$value": "inset 0 0 0 2px #2a1a04",
+        "$description": "Ausgewählter Umschalter: 2-px-Innenrahmen #2a1a04 (≥ 6,8:1 gegen Gold)",
+        "$extensions": { "css": "--ds-gold-btn-selected" }
+      },
+      "goldBtnTextOutline": {
+        "$type": "shadow",
+        "$value": "none",
+        "$description": "Light: 1-px-Umriss der Schrift außen (text-shadow), Dark: keiner",
+        "$extensions": { "css": "--ds-gold-btn-text-outline" }
+      },
+      "goldBtnIconOutline": {
+        "$type": "filter",
+        "$value": "none",
+        "$description": "Light: 1-px-Umriss der Icons (drop-shadow), Dark: keiner",
+        "$extensions": { "css": "--ds-gold-btn-icon-outline" }
       }
     },
     "light": {
@@ -643,6 +787,42 @@
         "$value": "light",
         "$description": "Konsole: color-scheme für native Felder (Select, Scrollbar)",
         "$extensions": { "css": "--ds-console-scheme" }
+      },
+      "goldBtnBg": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #fbe6b8 0%, #e9c27c 55%, #d09c50 100%)",
+        "$description": "Hellgoldene Buttons: Fläche, jede Stufe ≥ 6,8:1 zur Schrift bzw. zum Umriss",
+        "$extensions": { "css": "--ds-gold-btn-bg" }
+      },
+      "goldBtnBgHover": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #fdebc6 0%, #ecc985 55%, #d8a650 100%)",
+        "$description": "Hellgoldene Buttons :hover (heller)",
+        "$extensions": { "css": "--ds-gold-btn-bg-hover" }
+      },
+      "goldBtnBgActive": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #d09c50 0%, #e2b56a 100%)",
+        "$description": "Hellgoldene Buttons :active und ausgewählt (gedrückt)",
+        "$extensions": { "css": "--ds-gold-btn-bg-active" }
+      },
+      "goldBtnSelected": {
+        "$type": "shadow",
+        "$value": "inset 0 0 0 2px #2a1a04",
+        "$description": "Ausgewählter Umschalter: 2-px-Innenrahmen #2a1a04 (≥ 6,8:1 gegen Gold)",
+        "$extensions": { "css": "--ds-gold-btn-selected" }
+      },
+      "goldBtnTextOutline": {
+        "$type": "shadow",
+        "$value": "-1px -1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px 0 0 #2a1a04, 1px 0 0 #2a1a04, -1px 1px 0 #2a1a04, 0 1px 0 #2a1a04, 1px 1px 0 #2a1a04",
+        "$description": "Light: 1-px-Umriss der Schrift außen (text-shadow), Dark: keiner",
+        "$extensions": { "css": "--ds-gold-btn-text-outline" }
+      },
+      "goldBtnIconOutline": {
+        "$type": "filter",
+        "$value": "drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04) drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04)",
+        "$description": "Light: 1-px-Umriss der Icons (drop-shadow), Dark: keiner",
+        "$extensions": { "css": "--ds-gold-btn-icon-outline" }
       }
     }
   },

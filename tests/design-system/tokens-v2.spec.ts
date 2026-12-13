@@ -266,16 +266,106 @@ describe('Verlauf der Primär-Buttons', () => {
       }
     }
   })
+})
 
-  it('Primär-Button, Hero-Button und Play-Buttons nutzen den Verlauf', () => {
-    const fill = /background: var\(--ds-accent-fill-grad\)/
-    for (const path of [
-      '../../src/assets/audio-app.css',
-      '../../src/views/LandingPage.vue',
-      '../../src/components/PlayerBar.vue',
-      '../../src/components/AudioFileItem.vue',
-    ]) {
-      expect(readRelative(base, path)).toMatch(fill)
+describe('Hellgoldene Buttons (WCAG 1.4.3 / 1.4.11)', () => {
+  const GOLD = ['--ds-gold-btn-bg', '--ds-gold-btn-bg-hover', '--ds-gold-btn-bg-active']
+  const goldStops = (block: Record<string, string>) =>
+    GOLD.flatMap((name) => block[name]?.match(/#[0-9a-f]{6}/gi) ?? [])
+
+  it.each([
+    ['dark', rootBlock],
+    ['light (.light-theme)', lightBlock],
+    ["light ([data-theme='light'])", dataThemeLightBlock],
+  ] as const)('%s: jede Goldstufe (Ruhe, Hover, gedrückt) hält ≥ 6,8:1', (_name, block) => {
+    const stops = goldStops(block)
+    expect(stops).toHaveLength(8)
+    // Dark: dunkle Schrift auf Gold. Light: Umriss gegen Gold (WCAG 2.2, Note 5 zu
+    // „contrast ratio“: ein schmaler Umriss zählt zum Buchstaben).
+    const ink = block === rootBlock ? block['--ds-gold-btn-text'] : block['--ds-gold-btn-outline']
+    expect(ink).toBe('#2a1a04')
+    const failures = stops
+      .map((stop) => [stop, contrastRatio(ink ?? '', stop)] as const)
+      .filter(([, ratio]) => ratio < 6.8)
+      .map(([stop, ratio]) => `${stop}: ${ratio.toFixed(2)}`)
+    expect(failures).toEqual([])
+  })
+
+  it('light: weiße Schrift mit Umriss, Weiß gegen Umriss ≥ 16:1', () => {
+    expect(lightBlock['--ds-gold-btn-text']).toBe('#ffffff')
+    expect(lightBlock['--ds-gold-btn-text-outline']).toContain('#2a1a04')
+    expect(lightBlock['--ds-gold-btn-icon-outline']).toContain('#2a1a04')
+    expect(rootBlock['--ds-gold-btn-text-outline']).toBe('none')
+    expect(contrastRatio('#ffffff', lightBlock['--ds-gold-btn-outline'] ?? '')).toBeGreaterThan(16)
+  })
+
+  it('light: Rahmen hebt die Goldfläche von jeder hellen Fläche ab (3:1, Seite ≥ 6,3:1)', () => {
+    const colors = themeColorsV2('light')
+    const surfaces = [
+      colors.surface0,
+      colors.surface1,
+      colors.surface2,
+      colors.surface3,
+      ...(lightBlock['--ds-console-bg']?.match(/#[0-9a-f]{6}/gi) ?? []),
+      ...(lightBlock['--ds-console-screen']?.match(/#[0-9a-f]{6}/gi) ?? []),
+    ]
+    for (const surface of surfaces) {
+      expect(contrastRatio(colors.goldBtnBorder, surface)).toBeGreaterThanOrEqual(3)
     }
+    expect(contrastRatio(colors.goldBtnBorder, colors.surface0)).toBeGreaterThanOrEqual(6.3)
+  })
+
+  it.each([
+    ['dark', rootBlock],
+    ['light', lightBlock],
+  ] as const)('%s: Fokusrahmen hebt sich von Seite und Konsole ab (3:1)', (theme, block) => {
+    const colors = themeColorsV2(theme)
+    const surfaces = [
+      colors.surface0,
+      colors.surface1,
+      colors.surface2,
+      ...(block['--ds-console-bg']?.match(/#[0-9a-f]{6}/gi) ?? []),
+    ]
+    for (const surface of surfaces) {
+      expect(contrastRatio(colors.goldBtnFocus, surface)).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it.each(THEMES)('%s: gesperrt, Zähl-Pill und Auswahlrahmen', (theme) => {
+    const colors = themeColorsV2(theme)
+    const block = theme === 'dark' ? rootBlock : lightBlock
+    expect(
+      contrastRatio(colors.goldBtnDisabledText, colors.goldBtnDisabledBg),
+    ).toBeGreaterThanOrEqual(AA)
+    expect(contrastRatio(colors.goldBtnPillText, colors.goldBtnPillBg)).toBeGreaterThanOrEqual(AA)
+    const ring = block['--ds-gold-btn-selected']?.match(/#[0-9a-f]{6}/i)?.[0] ?? ''
+    for (const stop of goldStops(block)) {
+      expect(contrastRatio(ring, stop)).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('werden global geladen und decken jeden Button der Templates ab', () => {
+    const main = readRelative(base, '../../src/main.ts')
+    expect(main).toContain("import './assets/kodini-buttons-gold.css'")
+    const goldCss = readRelative(base, '../../src/assets/kodini-buttons-gold.css')
+    const firstList = goldCss.match(/#app\s*:is\(([^)]*)\)/)?.[1] ?? ''
+    const covered = new Set([...firstList.matchAll(/\.([\w-]+)/g)].map((m) => m[1]))
+    expect(covered.size).toBeGreaterThanOrEqual(12)
+    const files = import.meta.glob('../../src/**/*.vue', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }) as Record<string, string>
+    // Ausnahmen: Einträge in Listen und Akkordeons, keine Buttons im Sinne der Gestaltung
+    const exempt = /history-row|faq-question|toast/
+    const missing = Object.entries(files).flatMap(([file, source]) =>
+      [...source.matchAll(/<button\b[^>]*?\sclass="([^"]+)"/g)]
+        .map((m) => m[1] ?? '')
+        .filter((cls) => !exempt.test(cls))
+        .filter((cls) => !cls.split(/\s+/).some((c) => covered.has(c)))
+        .map((cls) => `${file}: ${cls}`),
+    )
+    expect(missing).toEqual([])
+    for (const cls of ['btn-hero', 'blog-open', 'back-link']) expect(covered.has(cls)).toBe(true)
   })
 })

@@ -214,20 +214,7 @@ body
   color: var(--ds-accent) !important;
 }
 
-/* Aktive Sprache im Umschalter der SSI-Navigation: hellgold wie alle Buttons
-   (kodini-buttons-gold.css), mit dunkler Schrift. Die Regeln oben nehmen jedem
-   Element der Partials den Hintergrund und erzwingen die Textfarbe; ohne diese Ausnahme
-   bleibt die .active-Markierung des Partials unsichtbar. Gleicher Selektor-Vorspann wie
-   die Textfarben-Regel (gleiche Spezifität, steht danach und gewinnt). */
-body
-  > :not(#app):not(script):not(.cookie-banner):not(.cookie-consent):not([class*='cookie']):not(
-    [id*='cookie']
-  )
-  .global-nav-lang-btn.active {
-  background: var(--ds-gold-btn-bg) !important;
-  color: var(--ds-gold-btn-text) !important;
-  text-shadow: var(--ds-gold-btn-text-outline) !important;
-}
+/* Sprachumschalter (.global-nav-lang-*): nur zentral im Home-Partial gestylt (Hellgold). */
 
 /* ─────────────────────────────────────────────────────────────────────────
    Touch / Mobile

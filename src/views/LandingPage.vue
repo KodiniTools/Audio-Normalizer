@@ -38,9 +38,6 @@
         <h2 class="section-title">{{ t('features-title') }}</h2>
         <div class="features-grid">
           <div v-for="feature in features" :key="feature.titleKey" class="feature-card">
-            <div class="feature-icon">
-              <component :is="feature.icon" :size="20" aria-hidden="true" />
-            </div>
             <h3>{{ t(feature.titleKey) }}</h3>
             <p>{{ t(feature.descKey) }}</p>
           </div>
@@ -125,7 +122,6 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { AudioWaveform, Disc3, Gauge, Layers, Lock, ShieldCheck } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import HeroNav from '../components/HeroNav.vue'
   import { splitHeroTitle } from '../utils/heroTitle'
@@ -140,12 +136,12 @@
   const heroImageSrc = computed(() => landingImageSrc(locale.value, import.meta.env.BASE_URL))
 
   const features = [
-    { icon: Gauge, titleKey: 'feature1-title', descKey: 'feature1-desc' },
-    { icon: ShieldCheck, titleKey: 'feature2-title', descKey: 'feature2-desc' },
-    { icon: Disc3, titleKey: 'feature3-title', descKey: 'feature3-desc' },
-    { icon: AudioWaveform, titleKey: 'feature4-title', descKey: 'feature4-desc' },
-    { icon: Layers, titleKey: 'feature5-title', descKey: 'feature5-desc' },
-    { icon: Lock, titleKey: 'feature6-title', descKey: 'feature6-desc' },
+    { titleKey: 'feature1-title', descKey: 'feature1-desc' },
+    { titleKey: 'feature2-title', descKey: 'feature2-desc' },
+    { titleKey: 'feature3-title', descKey: 'feature3-desc' },
+    { titleKey: 'feature4-title', descKey: 'feature4-desc' },
+    { titleKey: 'feature5-title', descKey: 'feature5-desc' },
+    { titleKey: 'feature6-title', descKey: 'feature6-desc' },
   ]
 
   const steps = [
@@ -299,18 +295,6 @@
   .feature-card:hover,
   .benefit-card:hover {
     border-color: var(--ds-border-strong);
-  }
-
-  .feature-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--ds-control-lg);
-    height: var(--ds-control-lg);
-    border-radius: var(--ds-radius-md);
-    background: var(--ds-surface-2);
-    color: var(--ds-text);
-    margin-bottom: var(--ds-space-3);
   }
 
   /* Drei Schritte: nummerierte Karten, darunter der Link zur Anleitung */

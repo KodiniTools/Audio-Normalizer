@@ -27,10 +27,6 @@
   color: var(--ds-text);
 }
 
-#app .guide-page.console-look .guide-intro-icon {
-  color: var(--ds-hero-title);
-}
-
 /* ---------- Konsolen-Paneele: Inhaltsverzeichnis und Abschnitte ---------- */
 #app .guide-page.console-look :is(.toc, .section) {
   border: var(--ds-border-width) solid var(--ds-console-border);
@@ -65,13 +61,8 @@
   font-weight: var(--ds-weight-regular);
 }
 
-#app .guide-page.console-look .section-icon,
 #app .guide-page.console-look .feature-list li::before {
   color: var(--ds-console-gold);
-}
-
-#app .guide-page.console-look .subsection-icon {
-  color: var(--ds-console-muted);
 }
 
 #app
@@ -82,10 +73,6 @@
 
 #app .guide-page.console-look :is(.feature-list li strong, .check-list li strong) {
   color: var(--ds-console-text);
-}
-
-#app .guide-page.console-look .check-icon {
-  color: var(--ds-console-success);
 }
 
 /* ---------- Inhaltsverzeichnis ---------- */
@@ -122,10 +109,6 @@
 
 #app .guide-page.console-look .info-box li {
   color: var(--ds-console-muted);
-}
-
-#app .guide-page.console-look .tip-box strong::before {
-  background: var(--ds-console-gold);
 }
 
 /* ---------- Karten als Bildschirmrahmen, Nummern als Goldknopf ---------- */

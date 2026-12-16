@@ -6,7 +6,7 @@
       :title="processedCount === 0 ? t('app.exportHint') : ''"
       @click="exportAll"
     >
-      <Download :size="14" />{{ t('app.exportProcessed') }}
+      {{ t('app.exportProcessed') }}
       <span v-if="processedCount > 0" class="count-pill">{{ processedCount }}</span>
     </button>
     <button
@@ -14,14 +14,14 @@
       :disabled="isProcessing || audioFiles.length === 0"
       @click="confirmDeleteAll"
     >
-      <Trash2 :size="14" />{{ t('app.deleteAll') }}
+      {{ t('app.deleteAll') }}
     </button>
     <button
       class="btn btn--ghost btn--sm"
       :disabled="isProcessing || audioFiles.length === 0"
       @click="confirmResetAll"
     >
-      <RotateCcw :size="14" />{{ t('app.resetAll') }}
+      {{ t('app.resetAll') }}
     </button>
 
     <!-- Undo / redo (Ctrl+Z / Ctrl+Shift+Z, see useUndoRedoShortcuts) -->
@@ -32,7 +32,7 @@
       :aria-label="t('history.undo')"
       @click="undo"
     >
-      <Undo2 :size="14" />{{ t('history.undo') }}
+      {{ t('history.undo') }}
     </button>
     <button
       class="btn btn--ghost btn--sm"
@@ -41,7 +41,7 @@
       :aria-label="t('history.redo')"
       @click="redo"
     >
-      <Redo2 :size="14" />{{ t('history.redo') }}
+      {{ t('history.redo') }}
     </button>
     <HistoryMenu :disabled="historyBusy" />
   </div>
@@ -50,7 +50,6 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { Download, Trash2, RotateCcw, Undo2, Redo2 } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import { useAudioStore } from '../stores/audioStore'
   import HistoryMenu from './HistoryMenu.vue'

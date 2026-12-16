@@ -14,7 +14,7 @@
           </h1>
           <p class="hero-subtitle">{{ t('hero-subtitle') }}</p>
           <p class="hero-description">{{ t('hero-description') }}</p>
-          <router-link to="/app" class="btn-hero"> {{ t('hero-cta') }} → </router-link>
+          <router-link to="/app" class="btn-hero"> {{ t('hero-cta') }} </router-link>
         </div>
         <figure class="hero-media">
           <img
@@ -57,7 +57,7 @@
           </li>
         </ol>
         <p class="steps-more">
-          <router-link to="/anleitung" class="text-link">{{ t('steps-guide-link') }} →</router-link>
+          <router-link to="/anleitung" class="text-link">{{ t('steps-guide-link') }}</router-link>
         </p>
       </div>
     </section>

@@ -14,7 +14,7 @@
         <p class="app-subtitle">{{ t('app.subtitle') }}</p>
       </div>
       <div class="header-actions">
-        <router-link to="/" class="back-link">← {{ t('nav.backToHome') }}</router-link>
+        <router-link to="/" class="back-link">{{ t('nav.backToHome') }}</router-link>
         <div class="header-controls-slot">
           <HeaderControls />
         </div>

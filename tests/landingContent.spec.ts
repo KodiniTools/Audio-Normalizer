@@ -85,10 +85,37 @@ describe('Verwandte Tools', () => {
   })
 })
 
-describe('Funktionskarten', () => {
-  it('zeigen keine Symbole (nur Titel und Text)', () => {
-    const vue = readFileSync(join(ROOT, 'src/views/LandingPage.vue'), 'utf8')
-    expect(vue).not.toContain('feature-icon')
-    expect(vue).not.toContain('lucide-vue-next')
+describe('Dekorative Symbole', () => {
+  const read = (file: string): string => readFileSync(join(ROOT, file), 'utf8')
+
+  it('Startseite, Anleitung, Blog und Tool-Navigation kommen ohne Symbole aus', () => {
+    for (const file of [
+      'src/views/LandingPage.vue',
+      'src/views/GuidePage.vue',
+      'src/views/BlogPage.vue',
+      'src/components/HeroNav.vue',
+    ]) {
+      const vue = read(file)
+      expect(vue, file).not.toContain('lucide-vue-next')
+      expect(vue, file).not.toMatch(/[←→]\s*(<\/|\{\{)/)
+    }
+  })
+
+  it('beschriftete Buttons der App tragen kein zusätzliches Symbol', () => {
+    for (const file of [
+      'src/components/AppToolbar.vue',
+      'src/components/HistoryMenu.vue',
+      'src/components/PresetSelector.vue',
+      'src/components/SendToPanel.vue',
+      'src/components/AppDropZone.vue',
+      'src/components/LoadingOverlay.vue',
+    ]) {
+      expect(read(file), file).not.toContain('lucide-vue-next')
+    }
+  })
+
+  it('die Anleitung setzt keine Farbpunkte vor Tipp- und Hinweis-Labels', () => {
+    expect(read('src/views/GuidePage.vue')).not.toMatch(/(tip|warning)-box strong::before/)
+    expect(read('src/assets/kodini-guide-console.css')).not.toMatch(/strong::before/)
   })
 })

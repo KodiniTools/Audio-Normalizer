@@ -231,11 +231,6 @@
   background: var(--ds-accent-soft);
 }
 
-.audio-app .drop-icon {
-  color: var(--ds-accent);
-  flex-shrink: 0;
-}
-
 .audio-app .drop-label-group {
   flex: 1;
   display: flex;

@@ -32,7 +32,6 @@
         :aria-describedby="hintId"
         @click="cancel"
       >
-        <X :size="16" aria-hidden="true" />
         {{ t('app.cancelExport') }}
       </button>
       <p v-if="canCancelExport" :id="hintId" class="loading-cancel-hint">
@@ -45,7 +44,6 @@
 <script setup lang="ts">
   import { nextTick, ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { X } from 'lucide-vue-next'
   import { useAudioStore } from '../stores/audioStore'
   import { useI18n } from '../composables/useI18n'
 

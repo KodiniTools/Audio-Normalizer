@@ -175,22 +175,6 @@
   outline-offset: -2px;
 }
 
-#app .audio-app.console-look .console .drop-icon-wrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border: var(--ds-border-width) solid var(--ds-console-control-border);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-console-btn);
-  box-shadow: var(--ds-console-inset);
-}
-
-#app .audio-app.console-look .console .drop-icon {
-  color: var(--ds-console-gold);
-}
-
 #app .audio-app.console-look .console .drop-label-group {
   flex: 0 0 auto;
   align-items: center;
@@ -390,14 +374,6 @@
 #app .audio-app.console-look .player-bar .pb-badge {
   background: var(--ds-console-lcd);
   color: var(--ds-console-success);
-}
-
-#app .audio-app.console-look .player-bar .pb-cover {
-  border: var(--ds-border-width) solid var(--ds-console-control-border);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-console-btn);
-  color: var(--ds-console-gold);
-  box-shadow: var(--ds-console-inset);
 }
 
 /* Transport- und Umschalt-Buttons: hellgold aus kodini-buttons-gold.css, hier nur die Form */

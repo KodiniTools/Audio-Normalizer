@@ -84,3 +84,11 @@ describe('Verwandte Tools', () => {
     ])
   })
 })
+
+describe('Funktionskarten', () => {
+  it('zeigen keine Symbole (nur Titel und Text)', () => {
+    const vue = readFileSync(join(ROOT, 'src/views/LandingPage.vue'), 'utf8')
+    expect(vue).not.toContain('feature-icon')
+    expect(vue).not.toContain('lucide-vue-next')
+  })
+})

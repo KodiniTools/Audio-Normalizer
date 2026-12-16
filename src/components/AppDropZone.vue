@@ -23,9 +23,6 @@
       style="display: none"
       @change="handleFiles"
     />
-    <span class="drop-icon-wrap" aria-hidden="true">
-      <Upload :size="20" class="drop-icon" />
-    </span>
     <div class="drop-label-group">
       <span class="drop-label">{{ t('app.selectFiles') }}</span>
       <span class="drop-paste-hint">{{ t('app.pasteHint') }}</span>
@@ -42,7 +39,6 @@
 </template>
 
 <script setup lang="ts">
-  import { Upload } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import { useAudioStore } from '../stores/audioStore'
   import { useFileDrop } from '../composables/useFileDrop'

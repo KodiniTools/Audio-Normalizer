@@ -2,7 +2,6 @@
   <div class="send-to-panel">
     <div class="send-to-header">
       <span class="send-to-label">
-        <ExternalLink :size="12" />
         {{ t('app.sendTo') }}
       </span>
       <span v-if="!hasNormalizedFiles && audioFiles.length > 0" class="send-to-hint">
@@ -17,7 +16,6 @@
         :disabled="isProcessing || !hasNormalizedFiles || isSending"
         @click="sendToTool(tool)"
       >
-        <component :is="sentToTool === tool.key ? CheckCircle : ExternalLink" :size="12" />
         {{
           isSending && sentToTool !== tool.key
             ? t('app.sendToSending')
@@ -32,7 +30,6 @@
 
 <script setup lang="ts">
   import { storeToRefs } from 'pinia'
-  import { CheckCircle, ExternalLink } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import { useAudioStore } from '../stores/audioStore'
   import { useSendToTool, TARGET_TOOLS } from '../composables/useSendToTool'

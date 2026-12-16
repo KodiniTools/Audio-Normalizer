@@ -11,9 +11,6 @@
         :title="`${preset.lufs} LUFS · ${preset.truePeakDbtp} dBTP`"
         @click="$emit('apply', preset)"
       >
-        <span class="preset-icon">
-          <component :is="presetIcons[preset.id]" :size="13" />
-        </span>
         <span class="preset-name">{{ t(`presets.${preset.id}`) }}</span>
         <span class="preset-meta">{{ preset.lufs }} LUFS</span>
       </button>
@@ -22,16 +19,6 @@
 </template>
 
 <script setup lang="ts">
-  import {
-    Music,
-    Youtube,
-    Music2,
-    ShoppingCart,
-    Video,
-    Mic,
-    BookOpen,
-    Radio,
-  } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import { PRESETS } from '../data/presets'
   import type { Preset } from '../data/presets'
@@ -40,17 +27,6 @@
   defineEmits<{ apply: [preset: Preset] }>()
 
   const { t } = useI18n()
-
-  const presetIcons: Record<string, unknown> = {
-    spotify: Music,
-    youtube: Youtube,
-    apple: Music2,
-    amazon: ShoppingCart,
-    tiktok: Video,
-    podcast: Mic,
-    audiobook: BookOpen,
-    broadcast: Radio,
-  }
 </script>
 
 <style scoped>
@@ -93,17 +69,6 @@
 
   .preset-btn--disabled {
     cursor: not-allowed;
-  }
-
-  .preset-icon {
-    display: flex;
-    align-items: center;
-    color: var(--ds-text-2);
-    flex-shrink: 0;
-  }
-
-  .preset-btn:not(.preset-btn--disabled):hover .preset-icon {
-    color: var(--ds-accent);
   }
 
   .preset-name {

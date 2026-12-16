@@ -122,7 +122,7 @@
         :title="t('app.resetFile')"
         @click="$emit('reset', file)"
       >
-        <RotateCcw :size="13" />{{ t('app.reset') }}
+        {{ t('app.reset') }}
       </button>
       <div class="input-pair">
         <label class="input-label">{{ t('app.format') }}</label>
@@ -138,7 +138,7 @@
         </select>
       </div>
       <button class="item-btn item-btn--export" @click="$emit('export', file, localFormat)">
-        <Download :size="13" />{{ t('app.export') }}
+        {{ t('app.export') }}
       </button>
     </div>
   </div>
@@ -146,7 +146,7 @@
 
 <script setup lang="ts">
   import { ref, useId, watch } from 'vue'
-  import { X, Download, Play, Volume2, RotateCcw } from 'lucide-vue-next'
+  import { X, Play, Volume2 } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import WaveformView from './WaveformView.vue'
 

@@ -8,7 +8,7 @@
       aria-haspopup="listbox"
       @click="toggle"
     >
-      <History :size="14" />{{ t('history.title') }}
+      {{ t('history.title') }}
       <span v-if="historyPast.length > 0" class="count-pill">{{ historyPast.length }}</span>
     </button>
 
@@ -73,7 +73,6 @@
 <script setup lang="ts">
   import { ref, computed, onMounted, onUnmounted } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { History } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import { useAudioStore } from '../stores/audioStore'
 

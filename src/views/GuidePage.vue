@@ -3,7 +3,6 @@
     <HeroNav />
 
     <header class="guide-intro">
-      <HelpCircle :size="20" class="guide-intro-icon" aria-hidden="true" />
       <h1>{{ t('guide-title') }}</h1>
     </header>
 
@@ -11,7 +10,6 @@
       <!-- Table of Contents -->
       <nav class="toc">
         <h2 class="toc-title">
-          <List :size="14" />
           <span>{{ t('guide-toc') }}</span>
         </h2>
         <ul class="toc-list">
@@ -26,13 +24,11 @@
         <!-- Main Functions -->
         <section id="hauptfunktionen" class="section">
           <div class="section-header">
-            <FileAudio :size="18" class="section-icon" />
             <h2>{{ t('guide-section-main') }}</h2>
           </div>
 
           <div class="subsection">
             <h3>
-              <Upload :size="14" class="subsection-icon" />
               {{ t('guide-upload-title') }}
             </h3>
             <p>{{ t('guide-upload-desc') }}</p>
@@ -43,7 +39,6 @@
 
           <div class="subsection">
             <h3>
-              <Activity :size="14" class="subsection-icon" />
               {{ t('guide-analyze-title') }}
             </h3>
             <p>{{ t('guide-analyze-desc') }}</p>
@@ -60,7 +55,6 @@
         <!-- Normalization -->
         <section id="normalisierung" class="section">
           <div class="section-header">
-            <Sliders :size="18" class="section-icon" />
             <h2>{{ t('guide-section-normalization') }}</h2>
           </div>
 
@@ -111,7 +105,6 @@
         <!-- Enhancement -->
         <section id="verbesserung" class="section">
           <div class="section-header">
-            <Sparkles :size="18" class="section-icon" />
             <h2>{{ t('guide-section-enhancement') }}</h2>
           </div>
 
@@ -149,7 +142,6 @@
         <!-- Batch -->
         <section id="batch" class="section">
           <div class="section-header">
-            <Layers :size="18" class="section-icon" />
             <h2>{{ t('guide-section-batch') }}</h2>
           </div>
 
@@ -186,7 +178,6 @@
         <!-- Export -->
         <section id="export" class="section">
           <div class="section-header">
-            <Download :size="18" class="section-icon" />
             <h2>{{ t('guide-section-export') }}</h2>
           </div>
 
@@ -194,21 +185,18 @@
 
           <ul class="check-list">
             <li>
-              <CheckCircle :size="14" class="check-icon" />
               <span
                 ><strong>{{ t('guide-export-single-label') }}</strong>
                 {{ t('guide-export-single') }}</span
               >
             </li>
             <li>
-              <CheckCircle :size="14" class="check-icon" />
               <span
                 ><strong>{{ t('guide-export-batch-label') }}</strong>
                 {{ t('guide-export-batch') }}</span
               >
             </li>
             <li>
-              <CheckCircle :size="14" class="check-icon" />
               <span
                 ><strong>{{ t('guide-export-format-label') }}</strong>
                 {{ t('guide-export-format') }}</span
@@ -220,7 +208,6 @@
         <!-- Tips -->
         <section id="tipps" class="section section-highlight">
           <div class="section-header">
-            <Lightbulb :size="18" class="section-icon highlight" />
             <h2>{{ t('guide-section-tips') }}</h2>
           </div>
 
@@ -266,19 +253,6 @@
   import { computed } from 'vue'
   import '../assets/kodini-guide-console.css'
   import { useI18n } from '../composables/useI18n'
-  import {
-    HelpCircle,
-    List,
-    FileAudio,
-    Upload,
-    Activity,
-    Sliders,
-    Sparkles,
-    Layers,
-    Download,
-    CheckCircle,
-    Lightbulb,
-  } from 'lucide-vue-next'
   import HeroNav from '../components/HeroNav.vue'
 
   const { t } = useI18n()
@@ -311,11 +285,6 @@
     display: flex;
     align-items: center;
     gap: var(--ds-space-2);
-  }
-
-  .guide-intro-icon {
-    color: var(--ds-accent);
-    flex-shrink: 0;
   }
 
   .guide-intro h1 {
@@ -422,11 +391,6 @@
     border-bottom: var(--ds-border-width) solid var(--ds-border);
   }
 
-  .section-icon {
-    color: var(--ds-accent);
-    flex-shrink: 0;
-  }
-
   .section-header h2 {
     font-size: var(--ds-text-xl);
     font-weight: var(--ds-weight-semibold);
@@ -457,11 +421,6 @@
     line-height: var(--ds-leading-tight);
     margin: 0 0 var(--ds-space-2) 0;
     color: var(--ds-text);
-  }
-
-  .subsection-icon {
-    color: var(--ds-text-2);
-    flex-shrink: 0;
   }
 
   .subsection p {
@@ -519,28 +478,6 @@
     color: var(--ds-text);
   }
 
-  /* Label-Text bleibt --ds-text (Akzent/Warnfarbe auf --ds-surface-2 liegt im
-     Light-Theme unter 4,5:1); die Farbe trägt ein Punkt davor. */
-  .tip-box strong::before,
-  .warning-box strong::before {
-    content: '';
-    display: inline-block;
-    width: var(--ds-space-2);
-    height: var(--ds-space-2);
-    margin-right: var(--ds-space-2);
-    border-radius: var(--ds-radius-full);
-    vertical-align: middle;
-  }
-
-  .tip-box strong::before {
-    background: var(--ds-accent-fill);
-    color: var(--ds-on-accent);
-  }
-
-  .warning-box strong::before {
-    background: var(--ds-warning);
-  }
-
   .info-box ul,
   .tip-box ul,
   .warning-box ul {
@@ -596,12 +533,6 @@
     align-items: flex-start;
     gap: var(--ds-space-2);
     color: var(--ds-text-2);
-  }
-
-  .check-icon {
-    color: var(--ds-success);
-    flex-shrink: 0;
-    margin-top: 3px;
   }
 
   .check-list li strong {

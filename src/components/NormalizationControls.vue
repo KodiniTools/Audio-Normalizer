@@ -66,7 +66,7 @@
         :disabled="isProcessing || audioFiles.length === 0"
         @click="applyEBUR128"
       >
-        <Zap :size="14" />{{ t('app.applyEBU') }}
+        {{ t('app.applyEBU') }}
       </button>
     </div>
 
@@ -83,7 +83,7 @@
 <script setup lang="ts">
   import { useId } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { AlertTriangle, Zap } from 'lucide-vue-next'
+  import { AlertTriangle } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import { useAudioStore } from '../stores/audioStore'
 

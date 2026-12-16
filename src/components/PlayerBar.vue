@@ -2,9 +2,6 @@
   <div class="player-bar" :class="{ 'player-bar--empty': !track }">
     <!-- ── Track info ─────────────────────────────────── -->
     <div class="pb-track">
-      <div class="pb-cover" :class="{ 'pb-cover--active': track }">
-        <Music :size="16" />
-      </div>
       <div class="pb-track-meta">
         <span class="pb-track-name" :title="track?.name">
           {{ track ? track.name : t('app.noTrackSelected') }}
@@ -123,7 +120,6 @@
 <script setup lang="ts">
   import { ref, computed, watch, nextTick } from 'vue'
   import {
-    Music,
     SkipBack,
     SkipForward,
     Play,
@@ -293,25 +289,6 @@
     align-items: center;
     gap: var(--ds-space-3);
     min-width: 0;
-  }
-
-  .pb-cover {
-    width: var(--ds-control-lg);
-    height: var(--ds-control-lg);
-    border-radius: var(--ds-radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ds-surface-2);
-    border: var(--ds-border-width) solid var(--ds-border);
-    color: var(--ds-text-2);
-    flex-shrink: 0;
-  }
-
-  .pb-cover--active {
-    background: var(--ds-accent-soft);
-    color: var(--ds-accent);
-    border-color: var(--ds-accent);
   }
 
   .pb-track-meta {

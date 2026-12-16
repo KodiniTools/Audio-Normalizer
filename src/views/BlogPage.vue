@@ -9,7 +9,6 @@
           <p class="blog-intro">{{ t('blog-intro') }}</p>
         </div>
         <a :href="BLOG_POST_URL" class="blog-open" target="_blank" rel="noopener">
-          <ExternalLink :size="14" aria-hidden="true" />
           <span>{{ t('blog-open') }}</span>
         </a>
       </header>
@@ -34,7 +33,6 @@
 
 <script setup lang="ts">
   import { onUnmounted, ref } from 'vue'
-  import { ExternalLink } from 'lucide-vue-next'
   import HeroNav from '../components/HeroNav.vue'
   import { useI18n } from '../composables/useI18n'
   import { BLOG_FRAME_MIN_HEIGHT, BLOG_POST_URL, measureFrameHeight } from '../utils/blogEmbed'

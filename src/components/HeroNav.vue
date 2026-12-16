@@ -7,7 +7,6 @@
   <div class="hero-nav">
     <div class="hero-nav-inner">
       <router-link to="/" class="hero-nav-brand" @click="onHomeClick">
-        <AudioWaveform :size="18" class="hero-nav-brand-icon" aria-hidden="true" />
         <span class="hero-nav-brand-text">Audio Normalizer</span>
       </router-link>
 
@@ -32,7 +31,6 @@
   import { computed, onMounted, onUnmounted, ref } from 'vue'
   import { useRoute } from 'vue-router'
   import type { RouteLocationRaw } from 'vue-router'
-  import { AudioWaveform } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
 
   type TabId = 'home' | 'features' | 'guide' | 'blog' | 'faq'
@@ -144,10 +142,6 @@
 
   .hero-nav-brand:hover {
     color: var(--ds-text);
-  }
-
-  .hero-nav-brand-icon {
-    color: var(--ds-accent);
   }
 
   .hero-nav-links {

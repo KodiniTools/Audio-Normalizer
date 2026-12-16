@@ -189,15 +189,23 @@
             "name": "Was ist Audio-Normalisierung?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Audio-Normalisierung ist der Prozess, bei dem die Lautstärke einer Audio-Datei angepasst wird, um einen bestimmten Zielpegel zu erreichen. Dies sorgt für eine konstante Lautstärke über mehrere Tracks hinweg."
+              "text": "Bei der Audio-Normalisierung wird die Lautstärke einer Datei auf einen Zielwert gebracht. So klingen mehrere Tracks gleich laut, und du musst beim Hören nicht nachregeln."
             }
           },
           {
             "@type": "Question",
-            "name": "Welche Dateiformate werden unterstützt?",
+            "name": "Welche Dateiformate werden unterstützt und in welchem Format wird gespeichert?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Der Audio Normalizer unterstützt alle gängigen Audio-Formate, die von modernen Browsern verarbeitet werden können, einschließlich MP3, WAV, OGG, M4A und FLAC."
+              "text": "Laden kannst du alle gängigen Formate, die dein Browser dekodiert, darunter MP3, WAV, OGG, M4A, AAC und FLAC. Gespeichert werden die normalisierten Dateien als WAV, MP3 (320 kbps) oder WebM/Opus. Das Format wählst du vor dem Export, unabhängig vom Format der Quelldatei; voreingestellt ist WAV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Welchen LUFS- und True-Peak-Wert sollte ich wählen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Das hängt vom Ziel ab. Die Plattform-Presets im Tool setzen diese Richtwerte für dich: Streaming und Musik (Spotify, YouTube, Amazon Music, TikTok): −14 LUFS bei −1 dBTP True Peak; Apple Music −16 LUFS. Podcasts und Sprachaufnahmen: −16 LUFS bei −1 dBTP, Hörbücher (ACX) −19 LUFS bei −3 dBTP. So bleibt Sprache auf dem Smartphone und im Auto gut verständlich. Rundfunk nach EBU R128: −23 LUFS bei −1 dBTP. CD und Mastering-Vorstufe: oft −11 bis −9 LUFS, wenn ein Titel besonders druckvoll klingen soll. Dafür gibt es kein Preset; nutze den globalen dB-Zielwert, der die durchschnittliche Lautstärke (RMS) statt LUFS misst. Bearbeitest du ein ganzes Album, aktiviere den Album-Modus, damit leise Zwischenspiele gegenüber lauten Tracks ihre natürliche Dynamik behalten."
             }
           },
           {
@@ -205,7 +213,7 @@
             "name": "Werden meine Dateien hochgeladen?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nein! Alle Verarbeitungen erfolgen vollständig lokal in Ihrem Browser. Ihre Audio-Dateien verlassen niemals Ihr Gerät, was maximale Privatsphäre und Sicherheit garantiert."
+              "text": "Nein. Die gesamte Verarbeitung läuft lokal in deinem Browser. Deine Audiodateien verlassen dein Gerät nicht."
             }
           },
           {
@@ -213,7 +221,7 @@
             "name": "Kann der Audio Normalizer Stille entfernen?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nein. Der Audio Normalizer passt nur die Lautstärke an, die Länge der Datei bleibt gleich. Um Stille am Anfang oder Ende zu entfernen, nutzen Sie zuerst den Audio-Schneider von KodiniTools."
+              "text": "Nein. Der Audio Normalizer passt nur die Lautstärke an, die Länge der Datei bleibt gleich. Um Stille am Anfang oder Ende zu entfernen, nutze zuerst den Audio-Schneider von KodiniTools."
             }
           },
           {
@@ -221,7 +229,7 @@
             "name": "Kann ich mehrere Dateien gleichzeitig verarbeiten?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja! Der Audio Normalizer unterstützt Batch-Verarbeitung. Sie können mehrere Audio-Dateien gleichzeitig laden und verarbeiten lassen."
+              "text": "Ja. Du kannst mehrere Dateien oder einen ganzen Ordner laden, alle in einem Durchgang normalisieren und gesammelt als ZIP exportieren."
             }
           },
           {
@@ -229,7 +237,7 @@
             "name": "Ist die Nutzung wirklich kostenlos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja, der Audio Normalizer ist komplett kostenlos und ohne Einschränkungen nutzbar. Es gibt keine versteckten Kosten, Premium-Features oder Abonnements."
+              "text": "Ja. Der Audio Normalizer ist kostenlos und ohne Einschränkungen nutzbar: ohne Anmeldung, Premium-Funktionen oder Abo."
             }
           }
         ]

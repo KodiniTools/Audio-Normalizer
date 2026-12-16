@@ -43,7 +43,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
       en: 'Normalize Audio – Audio Normalizer App (EBU R128, RMS, Peak)',
     },
     description: {
-      de: 'Laden Sie Ihre Audiodateien und normalisieren Sie sie nach EBU R128, RMS oder Peak – mit Plattform-Presets, Rauschunterdrückung und Export als WAV, MP3 & WebM. Lokal im Browser.',
+      de: 'Lade deine Audiodateien und normalisiere sie nach EBU R128, RMS oder Peak – mit Plattform-Presets, Rauschunterdrückung und Export als WAV, MP3 & WebM. Lokal im Browser.',
       en: 'Load your audio files and normalize them with EBU R128, RMS or Peak – including platform presets, noise reduction and export to WAV, MP3 & WebM. All local in your browser.',
     },
     h1: h1Of('app.title'),

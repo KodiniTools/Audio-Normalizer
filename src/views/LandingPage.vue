@@ -32,18 +32,15 @@
       </div>
     </section>
 
-    <!-- Features Section -->
+    <!-- Funktionen im Überblick -->
     <section id="features" class="features">
       <div class="container">
         <h2 class="section-title">{{ t('features-title') }}</h2>
         <div class="features-grid">
-          <div
-            v-for="feature in features"
-            :key="feature.titleKey"
-            class="feature-card"
-            :class="`feature-${feature.type}`"
-          >
-            <div class="feature-icon">{{ feature.icon }}</div>
+          <div v-for="feature in features" :key="feature.titleKey" class="feature-card">
+            <div class="feature-icon">
+              <component :is="feature.icon" :size="20" aria-hidden="true" />
+            </div>
             <h3>{{ t(feature.titleKey) }}</h3>
             <p>{{ t(feature.descKey) }}</p>
           </div>
@@ -51,16 +48,20 @@
       </div>
     </section>
 
-    <!-- Benefits Section -->
-    <section class="benefits">
+    <!-- Ablauf in drei Schritten -->
+    <section id="steps" class="benefits steps">
       <div class="container">
-        <h2 class="section-title">{{ t('benefits-title') }}</h2>
-        <div class="benefits-grid">
-          <div v-for="benefit in benefits" :key="benefit.titleKey" class="benefit-card">
-            <h3>{{ t(benefit.titleKey) }}</h3>
-            <p>{{ t(benefit.descKey) }}</p>
-          </div>
-        </div>
+        <h2 class="section-title">{{ t('steps-title') }}</h2>
+        <ol class="benefits-grid steps-list">
+          <li v-for="(step, index) in steps" :key="step.titleKey" class="benefit-card step-card">
+            <span class="step-number" aria-hidden="true">{{ index + 1 }}</span>
+            <h3>{{ t(step.titleKey) }}</h3>
+            <p>{{ t(step.descKey) }}</p>
+          </li>
+        </ol>
+        <p class="steps-more">
+          <router-link to="/anleitung" class="text-link">{{ t('steps-guide-link') }} →</router-link>
+        </p>
       </div>
     </section>
 
@@ -70,20 +71,53 @@
         <h2 class="section-title">{{ t('faq-title') }}</h2>
         <div class="faq-list">
           <div
-            v-for="faq in faqs"
+            v-for="(faq, index) in faqs"
             :key="faq.questionKey"
             class="faq-item"
             :class="{ 'faq-open': faq.isOpen }"
           >
-            <button class="faq-question" @click="toggleFaq(faq)">
-              <span>{{ t(faq.questionKey) }}</span>
-              <span class="faq-icon">{{ faq.isOpen ? '−' : '+' }}</span>
-            </button>
-            <div v-show="faq.isOpen" class="faq-answer">
+            <h3 class="faq-heading">
+              <button
+                :id="`faq-q-${index}`"
+                class="faq-question"
+                :aria-expanded="faq.isOpen"
+                :aria-controls="`faq-a-${index}`"
+                @click="toggleFaq(faq)"
+              >
+                <span>{{ t(faq.questionKey) }}</span>
+                <span class="faq-icon" aria-hidden="true">{{ faq.isOpen ? '−' : '+' }}</span>
+              </button>
+            </h3>
+            <div
+              v-show="faq.isOpen"
+              :id="`faq-a-${index}`"
+              class="faq-answer"
+              role="region"
+              :aria-labelledby="`faq-q-${index}`"
+            >
               <p>{{ t(faq.answerKey) }}</p>
+              <ul v-if="faq.listKeys">
+                <li v-for="key in faq.listKeys" :key="key">{{ t(key) }}</li>
+              </ul>
+              <p v-if="faq.closingKey">{{ t(faq.closingKey) }}</p>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Verwandte Tools -->
+    <section class="related">
+      <div class="container">
+        <h2 class="section-title">{{ t('related-title') }}</h2>
+        <ul class="related-grid">
+          <li v-for="tool in RELATED_TOOLS" :key="tool.url">
+            <a :href="tool.url" class="related-card">
+              <span class="related-name">{{ t(tool.titleKey) }}</span>
+              <span class="related-desc">{{ t(tool.descKey) }}</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   </div>
@@ -91,10 +125,12 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
+  import { AudioWaveform, Disc3, Gauge, Layers, Lock, ShieldCheck } from 'lucide-vue-next'
   import { useI18n } from '../composables/useI18n'
   import HeroNav from '../components/HeroNav.vue'
   import { splitHeroTitle } from '../utils/heroTitle'
   import { LANDING_IMAGE_HEIGHT, LANDING_IMAGE_WIDTH, landingImageSrc } from '../utils/landingImage'
+  import { LANDING_FAQS, RELATED_TOOLS } from '../data/landingContent'
 
   const { t, locale } = useI18n()
 
@@ -104,31 +140,21 @@
   const heroImageSrc = computed(() => landingImageSrc(locale.value, import.meta.env.BASE_URL))
 
   const features = [
-    { icon: '📊', type: 'success', titleKey: 'feature1-title', descKey: 'feature1-desc' },
-    { icon: '💿', type: 'primary', titleKey: 'feature2-title', descKey: 'feature2-desc' },
-    { icon: '⚡', type: 'warning', titleKey: 'feature3-title', descKey: 'feature3-desc' },
-    { icon: '📋', type: 'success', titleKey: 'feature4-title', descKey: 'feature4-desc' },
-    { icon: '💾', type: 'primary', titleKey: 'feature5-title', descKey: 'feature5-desc' },
-    { icon: '🔒', type: 'warning', titleKey: 'feature6-title', descKey: 'feature6-desc' },
+    { icon: Gauge, titleKey: 'feature1-title', descKey: 'feature1-desc' },
+    { icon: ShieldCheck, titleKey: 'feature2-title', descKey: 'feature2-desc' },
+    { icon: Disc3, titleKey: 'feature3-title', descKey: 'feature3-desc' },
+    { icon: AudioWaveform, titleKey: 'feature4-title', descKey: 'feature4-desc' },
+    { icon: Layers, titleKey: 'feature5-title', descKey: 'feature5-desc' },
+    { icon: Lock, titleKey: 'feature6-title', descKey: 'feature6-desc' },
   ]
 
-  const benefits = [
-    { titleKey: 'benefit1-title', descKey: 'benefit1-desc' },
-    { titleKey: 'benefit2-title', descKey: 'benefit2-desc' },
-    { titleKey: 'benefit3-title', descKey: 'benefit3-desc' },
-    { titleKey: 'benefit4-title', descKey: 'benefit4-desc' },
-    { titleKey: 'benefit5-title', descKey: 'benefit5-desc' },
-    { titleKey: 'benefit6-title', descKey: 'benefit6-desc' },
+  const steps = [
+    { titleKey: 'step1-title', descKey: 'step1-desc' },
+    { titleKey: 'step2-title', descKey: 'step2-desc' },
+    { titleKey: 'step3-title', descKey: 'step3-desc' },
   ]
 
-  const faqs = ref([
-    { questionKey: 'faq1-q', answerKey: 'faq1-a', isOpen: false },
-    { questionKey: 'faq2-q', answerKey: 'faq2-a', isOpen: false },
-    { questionKey: 'faq3-q', answerKey: 'faq3-a', isOpen: false },
-    { questionKey: 'faq4-q', answerKey: 'faq4-a', isOpen: false },
-    { questionKey: 'faq5-q', answerKey: 'faq5-a', isOpen: false },
-    { questionKey: 'faq6-q', answerKey: 'faq6-a', isOpen: false },
-  ])
+  const faqs = ref(LANDING_FAQS.map((faq) => ({ ...faq, isOpen: false })))
 
   const toggleFaq = (faq: { isOpen: boolean }) => {
     faq.isOpen = !faq.isOpen
@@ -283,8 +309,51 @@
     height: var(--ds-control-lg);
     border-radius: var(--ds-radius-md);
     background: var(--ds-surface-2);
-    font-size: var(--ds-text-xl);
+    color: var(--ds-text);
     margin-bottom: var(--ds-space-3);
+  }
+
+  /* Drei Schritte: nummerierte Karten, darunter der Link zur Anleitung */
+  .steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-control-md);
+    height: var(--ds-control-md);
+    border: var(--ds-border-width) solid var(--ds-border-strong);
+    border-radius: 50%;
+    background: var(--ds-surface-2);
+    color: var(--ds-text);
+    font-size: var(--ds-text-lg);
+    margin-bottom: var(--ds-space-3);
+  }
+
+  .steps-more {
+    margin: var(--ds-space-6) 0 0;
+    text-align: center;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-row-height);
+    color: var(--ds-link);
+    font-size: var(--ds-text-lg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-radius: var(--ds-radius-sm);
+  }
+
+  .text-link:focus-visible,
+  .related-card:focus-visible {
+    outline: none;
+    box-shadow: var(--ds-focus-ring);
   }
 
   .feature-card h3,
@@ -323,6 +392,12 @@
   .faq-item:hover,
   .faq-open {
     border-color: var(--ds-border-strong);
+  }
+
+  .faq-heading {
+    margin: 0;
+    font-size: var(--ds-text-lg);
+    font-weight: var(--ds-weight-regular);
   }
 
   .faq-question {
@@ -369,6 +444,58 @@
     margin: 0;
   }
 
+  .faq-answer ul {
+    margin: var(--ds-space-2) 0;
+    padding-left: var(--ds-space-5);
+  }
+
+  .faq-answer li {
+    margin-bottom: var(--ds-space-1);
+  }
+
+  /* Verwandte Tools am Seitenende */
+  .related {
+    padding: var(--ds-space-12) 0;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--ds-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-1);
+    height: 100%;
+    padding: var(--ds-space-4) var(--ds-space-5);
+    border: var(--ds-border-width) solid var(--ds-border-strong);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-surface-1);
+    text-decoration: none;
+    transition: border-color var(--ds-duration) var(--ds-ease);
+  }
+
+  .related-card:hover {
+    border-color: var(--ds-link);
+  }
+
+  .related-name {
+    color: var(--ds-link);
+    font-size: var(--ds-text-lg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .related-desc {
+    color: var(--ds-text-2);
+    font-size: var(--ds-text-md);
+  }
+
   /* Responsive - Tablet */
   @media (max-width: 768px) {
     .container {
@@ -404,8 +531,13 @@
 
     .features,
     .benefits,
-    .faq {
+    .faq,
+    .related {
       padding: var(--ds-space-8) 0;
+    }
+
+    .related-grid {
+      grid-template-columns: 1fr;
     }
 
     .faq-question {

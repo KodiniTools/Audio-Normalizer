@@ -37,6 +37,7 @@ describe('isReceivableSource', () => {
     expect(isReceivableSource('audiokonverter')).toBe(true)
     expect(isReceivableSource('audio-cutter')).toBe(true)
     expect(isReceivableSource('playlistkonverter')).toBe(true)
+    expect(isReceivableSource('startseite')).toBe(true)
     expect(isReceivableSource('audionormalizer')).toBe(false)
     expect(isReceivableSource(undefined)).toBe(false)
   })
@@ -65,6 +66,14 @@ describe('useSharedFiles', () => {
     await flush()
     expect(handle).toHaveBeenCalledTimes(1)
     expect(sharedBanner.value?.message).toContain('app.sharedSource.playlistkonverter')
+  })
+
+  it('imports files dropped on the homepage drop zone', async () => {
+    const { handle, sharedBanner } = setup('startseite')
+    await flush()
+    expect(handle).toHaveBeenCalledTimes(1)
+    expect(clearSharedFiles).toHaveBeenCalledTimes(1)
+    expect(sharedBanner.value?.message).toContain('app.sharedSource.startseite')
   })
 
   it('ignores unknown or missing sources', async () => {

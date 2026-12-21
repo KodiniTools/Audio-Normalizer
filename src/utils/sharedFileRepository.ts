@@ -12,8 +12,16 @@ const DB_NAME = 'kodinitools-shared-files'
 const STORE_NAME = 'audio-files'
 const DB_VERSION = 1
 
-/** Tools whose hand-over (?source=<tool>) the Normalisierer accepts. */
-export const RECEIVABLE_SOURCES = ['audiokonverter', 'audio-cutter', 'playlistkonverter'] as const
+/**
+ * Tools whose hand-over (?source=<tool>) the Normalisierer accepts.
+ * „startseite“: drop zone on the KodiniTools homepage (Kodinitools-Home, src/islands/dropzone).
+ */
+export const RECEIVABLE_SOURCES = [
+  'audiokonverter',
+  'audio-cutter',
+  'playlistkonverter',
+  'startseite',
+] as const
 export type ReceivableSource = (typeof RECEIVABLE_SOURCES)[number]
 
 export function isReceivableSource(value: unknown): value is ReceivableSource {

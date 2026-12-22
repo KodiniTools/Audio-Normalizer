@@ -148,6 +148,26 @@ describe("dspCore 'noiseReduction'", () => {
     expect(ampToDb(noiseAfter / noiseBefore)).toBeLessThan(-10)
     expect(Math.abs(ampToDb(toneAfter / toneBefore))).toBeLessThan(1)
   })
+
+  it('erzeugt keine Pegelspitze, wenn das Signal am Anfang und Ende sofort laut ist', () => {
+    // Lautes breitbandiges Signal ab Sample 0 bis zum letzten Sample, leise Mitte.
+    for (const len of [3 * FS, 3 * FS + 1, 3 * FS + 511]) {
+      const ch = noise(len / FS, 0.3, 5)
+      for (let i = 0; i < len; i++) {
+        const t = i / FS
+        if (t >= 1 && t < 2) ch[i] *= 0.05
+        else ch[i] += 0.5 * Math.cos(2 * Math.PI * 440 * t)
+      }
+      const peakIn = calcPeak([ch])
+
+      runOp('noiseReduction', [ch], FS, {})
+
+      expect(ch.length).toBe(len)
+      expect(calcPeak([ch.subarray(0, 2048)])).toBeLessThan(peakIn * 1.05)
+      expect(calcPeak([ch.subarray(len - 2048)])).toBeLessThan(peakIn * 1.05)
+      expect(calcPeak([ch])).toBeLessThan(peakIn * 1.05)
+    }
+  })
 })
 
 describe('runOp', () => {

@@ -15,7 +15,8 @@
 
       <!-- Höhe folgt dem Inhalt, wenn der Beitrag lesbar ist (gleicher Ursprung);
            sonst feste Höhe mit eigenem Scrollen. Der Link oben bleibt der Fallback,
-           falls die Einbettung blockiert wird. -->
+           falls die Einbettung blockiert wird. „allow“/„allowfullscreen“ reichen
+           Autoplay und Vollbild an das YouTube-Video im Beitrag weiter. -->
       <div class="blog-frame-wrap">
         <iframe
           ref="frame"
@@ -24,6 +25,8 @@
           :style="frameHeight ? { height: `${frameHeight}px` } : undefined"
           class="blog-frame"
           referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
           @load="fitFrame"
         ></iframe>
       </div>

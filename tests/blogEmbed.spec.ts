@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { BLOG_POST_URL, measureFrameHeight } from '../src/utils/blogEmbed'
 
@@ -31,5 +33,12 @@ describe('blogEmbed', () => {
   it('liefert null bei Höhe 0 (Dokument noch leer)', () => {
     const doc = { documentElement: { scrollHeight: 0 }, body: null }
     expect(measureFrameHeight(frameWith(doc))).toBeNull()
+  })
+
+  it('reicht Autoplay und Vollbild an das YouTube-Video im Beitrag weiter', () => {
+    const vue = readFileSync(join(__dirname, '../src/views/BlogPage.vue'), 'utf8')
+    const iframe = vue.match(/<iframe[\s\S]*?<\/iframe>/)?.[0] ?? ''
+    expect(iframe).toMatch(/\ballow="[^"]*\bautoplay\b[^"]*\bfullscreen\b[^"]*"/)
+    expect(iframe).toMatch(/\ballowfullscreen\b/)
   })
 })

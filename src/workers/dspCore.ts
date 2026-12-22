@@ -419,7 +419,7 @@ const noiseReduction = (channels: Float32Array[], params: DspParams): DspOutput 
   const loadFrame = (ch: Float32Array, p: number, len: number): void => {
     for (let nn = 0; nn < N; nn++) {
       const idx = p + nn
-      re[nn] = idx < len ? ch[idx] * win[nn] : 0
+      re[nn] = idx >= 0 && idx < len ? ch[idx] * win[nn] : 0
       im[nn] = 0
     }
   }
@@ -463,8 +463,11 @@ const noiseReduction = (channels: Float32Array[], params: DspParams): DspOutput 
     // Pass 2: subtract noise per bin, reconstruct via weighted overlap-add.
     const out = new Float32Array(len)
     const norm = new Float32Array(len)
-    for (let m = 0; m < M; m++) {
-      const p = positions[m]
+    // Synthesis starts before sample 0 (zero padding), so the first samples are
+    // covered by as many frames as the rest. With only the frame at 0 they would
+    // be divided by a near-zero window sum, which turns the leakage of the gain
+    // mask into a huge spike. The noise profile above uses real positions only.
+    for (let p = H - N; p < len; p += H) {
       loadFrame(ch, p, len)
       fft.forward(re, im)
       for (let k = 0; k <= half; k++) {
@@ -497,6 +500,7 @@ const noiseReduction = (channels: Float32Array[], params: DspParams): DspOutput 
       for (let nn = 0; nn < N; nn++) {
         const idx = p + nn
         if (idx >= len) break
+        if (idx < 0) continue
         out[idx] += re[nn] * win[nn]
         norm[idx] += win[nn] * win[nn]
       }

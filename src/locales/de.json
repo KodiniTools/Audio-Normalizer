@@ -145,7 +145,7 @@
   "step2-desc": "Wähle ein Plattform-Preset (z. B. −14 LUFS für Streaming oder −16 LUFS für Podcasts) oder EBU R128 mit −23 LUFS und entscheide dich zwischen Einzel-Normalisierung und Album-Modus.",
   "step3-title": "Normalisieren und herunterladen",
   "step3-desc": "Prüfe die angepasste Wellenform, höre dir das Ergebnis an und lade deine Dateien einzeln oder gesammelt als ZIP herunter.",
-  "tutorial-button": "Tutorials",
+  "tutorial-button": "Tutorials DE/EN",
   "tutorial-video-label": "Video-Tutorial zum Audio Normalizer",
   "faq-title": "Häufig gestellte Fragen",
   "faq1-q": "Was ist Audio-Normalisierung?",

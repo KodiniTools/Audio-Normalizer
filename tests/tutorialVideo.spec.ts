@@ -39,8 +39,8 @@ describe('Tutorial-Video', () => {
   })
 
   it('hat einen beschrifteten Button in DE und EN', () => {
-    expect(de['tutorial-button']).toBe('Tutorials')
-    expect(en['tutorial-button']).toBe('Tutorials')
+    expect(de['tutorial-button']).toBe('Tutorials DE/EN')
+    expect(en['tutorial-button']).toBe('Tutorials DE/EN')
     expect(de['tutorial-video-label']).toBeTruthy()
     expect(en['tutorial-video-label']).toBeTruthy()
   })

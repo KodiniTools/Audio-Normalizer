@@ -145,7 +145,7 @@
   "step2-desc": "Pick a platform preset (e.g. −14 LUFS for streaming or −16 LUFS for podcasts) or EBU R128 at −23 LUFS, and choose between per-track normalization and album mode.",
   "step3-title": "Normalize and download",
   "step3-desc": "Check the adjusted waveform, listen to the result and download your files one by one or together as a ZIP.",
-  "tutorial-button": "Tutorials",
+  "tutorial-button": "Tutorials DE/EN",
   "tutorial-video-label": "Audio Normalizer video tutorial",
   "faq-title": "Frequently Asked Questions",
   "faq1-q": "What is audio normalization?",

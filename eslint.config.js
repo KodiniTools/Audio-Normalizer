@@ -74,6 +74,7 @@ export default [
         DataView: 'readonly',
         HTMLAudioElement: 'readonly',
         HTMLVideoElement: 'readonly',
+        HTMLDialogElement: 'readonly',
         TextTrackMode: 'readonly',
         HTMLInputElement: 'readonly',
         HTMLLinkElement: 'readonly',

@@ -43,36 +43,18 @@
           </div>
         </div>
 
-        <!-- Video-Tutorial: Klick blendet den Player ein und startet die Wiedergabe -->
+        <!-- Video-Tutorial: öffnet in einem eigenen, schliessbaren Fenster -->
         <div class="tutorial">
           <button
             type="button"
             class="btn-hero tutorial-toggle"
-            :aria-expanded="tutorialOpen"
-            aria-controls="tutorial-player"
-            @click="toggleTutorial"
+            aria-haspopup="dialog"
+            @click="tutorialDialog?.open()"
           >
             {{ t('tutorial-button') }}
           </button>
-          <div v-show="tutorialOpen" id="tutorial-player" class="tutorial-player">
-            <video
-              ref="tutorialVideo"
-              class="tutorial-video"
-              controls
-              playsinline
-              preload="none"
-              :aria-label="t('tutorial-video-label')"
-            >
-              <source :src="TUTORIAL_VIDEO_URL" type="video/mp4" />
-              <track
-                kind="subtitles"
-                srclang="en"
-                label="English"
-                :src="TUTORIAL_SUBTITLES_EN_URL"
-              />
-            </video>
-          </div>
         </div>
+        <TutorialDialog ref="tutorialDialog" />
       </div>
     </section>
 
@@ -149,45 +131,17 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, nextTick, ref, watch } from 'vue'
+  import { computed, ref } from 'vue'
   import { useI18n } from '../composables/useI18n'
   import HeroNav from '../components/HeroNav.vue'
+  import TutorialDialog from '../components/TutorialDialog.vue'
   import { splitHeroTitle } from '../utils/heroTitle'
   import { LANDING_IMAGE_HEIGHT, LANDING_IMAGE_WIDTH, landingImageSrc } from '../utils/landingImage'
   import { LANDING_FAQS, RELATED_TOOLS } from '../data/landingContent'
-  import {
-    TUTORIAL_SUBTITLES_EN_URL,
-    TUTORIAL_VIDEO_URL,
-    applyTutorialSubtitles,
-  } from '../utils/tutorialVideo'
 
   const { t, locale } = useI18n()
 
-  /** Video-Tutorial: deutsches Video, auf Englisch mit eingeblendeten Untertiteln. */
-  const tutorialOpen = ref(false)
-  const tutorialVideo = ref<HTMLVideoElement | null>(null)
-
-  const toggleTutorial = async (): Promise<void> => {
-    tutorialOpen.value = !tutorialOpen.value
-    const video = tutorialVideo.value
-    if (!video) return
-    if (!tutorialOpen.value) {
-      video.pause()
-      return
-    }
-    applyTutorialSubtitles(video.textTracks, locale.value)
-    await nextTick()
-    try {
-      await video.play()
-    } catch (err) {
-      // Blockiert der Browser den Start, bleibt der Player sichtbar und bedienbar.
-      console.warn('Tutorial-Video konnte nicht automatisch starten', err)
-    }
-  }
-
-  watch(locale, (lang) => {
-    if (tutorialVideo.value) applyTutorialSubtitles(tutorialVideo.value.textTracks, lang)
-  })
+  const tutorialDialog = ref<InstanceType<typeof TutorialDialog> | null>(null)
 
   /** Hero-Bild folgt der UI-Sprache (DE/EN). */
   /** Erstes Wort in Gold, Rest in Logo-Blau (siehe kodini-layout-stage1.css). */
@@ -379,29 +333,12 @@
 
   .tutorial {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--ds-space-5);
+    justify-content: center;
     margin-top: var(--ds-space-8);
   }
 
   .tutorial-toggle {
     cursor: pointer;
-  }
-
-  .tutorial-player {
-    width: 100%;
-    max-width: 800px;
-  }
-
-  .tutorial-video {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border: var(--ds-border-width) solid var(--ds-border);
-    border-radius: var(--ds-radius-lg);
-    background: var(--ds-surface-2);
   }
 
   .related-card:focus-visible {

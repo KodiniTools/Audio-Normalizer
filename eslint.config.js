@@ -73,6 +73,8 @@ export default [
         ArrayBuffer: 'readonly',
         DataView: 'readonly',
         HTMLAudioElement: 'readonly',
+        HTMLVideoElement: 'readonly',
+        TextTrackMode: 'readonly',
         HTMLInputElement: 'readonly',
         HTMLLinkElement: 'readonly',
         HTMLElement: 'readonly',

@@ -42,6 +42,37 @@
             <p>{{ t(feature.descKey) }}</p>
           </div>
         </div>
+
+        <!-- Video-Tutorial: Klick blendet den Player ein und startet die Wiedergabe -->
+        <div class="tutorial">
+          <button
+            type="button"
+            class="btn-hero tutorial-toggle"
+            :aria-expanded="tutorialOpen"
+            aria-controls="tutorial-player"
+            @click="toggleTutorial"
+          >
+            {{ t('tutorial-button') }}
+          </button>
+          <div v-show="tutorialOpen" id="tutorial-player" class="tutorial-player">
+            <video
+              ref="tutorialVideo"
+              class="tutorial-video"
+              controls
+              playsinline
+              preload="none"
+              :aria-label="t('tutorial-video-label')"
+            >
+              <source :src="TUTORIAL_VIDEO_URL" type="video/mp4" />
+              <track
+                kind="subtitles"
+                srclang="en"
+                label="English"
+                :src="TUTORIAL_SUBTITLES_EN_URL"
+              />
+            </video>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -56,9 +87,6 @@
             <p>{{ t(step.descKey) }}</p>
           </li>
         </ol>
-        <p class="steps-more">
-          <router-link to="/anleitung" class="text-link">{{ t('steps-guide-link') }}</router-link>
-        </p>
       </div>
     </section>
 
@@ -121,14 +149,45 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, nextTick, ref, watch } from 'vue'
   import { useI18n } from '../composables/useI18n'
   import HeroNav from '../components/HeroNav.vue'
   import { splitHeroTitle } from '../utils/heroTitle'
   import { LANDING_IMAGE_HEIGHT, LANDING_IMAGE_WIDTH, landingImageSrc } from '../utils/landingImage'
   import { LANDING_FAQS, RELATED_TOOLS } from '../data/landingContent'
+  import {
+    TUTORIAL_SUBTITLES_EN_URL,
+    TUTORIAL_VIDEO_URL,
+    applyTutorialSubtitles,
+  } from '../utils/tutorialVideo'
 
   const { t, locale } = useI18n()
+
+  /** Video-Tutorial: deutsches Video, auf Englisch mit eingeblendeten Untertiteln. */
+  const tutorialOpen = ref(false)
+  const tutorialVideo = ref<HTMLVideoElement | null>(null)
+
+  const toggleTutorial = async (): Promise<void> => {
+    tutorialOpen.value = !tutorialOpen.value
+    const video = tutorialVideo.value
+    if (!video) return
+    if (!tutorialOpen.value) {
+      video.pause()
+      return
+    }
+    applyTutorialSubtitles(video.textTracks, locale.value)
+    await nextTick()
+    try {
+      await video.play()
+    } catch (err) {
+      // Blockiert der Browser den Start, bleibt der Player sichtbar und bedienbar.
+      console.warn('Tutorial-Video konnte nicht automatisch starten', err)
+    }
+  }
+
+  watch(locale, (lang) => {
+    if (tutorialVideo.value) applyTutorialSubtitles(tutorialVideo.value.textTracks, lang)
+  })
 
   /** Hero-Bild folgt der UI-Sprache (DE/EN). */
   /** Erstes Wort in Gold, Rest in Logo-Blau (siehe kodini-layout-stage1.css). */
@@ -318,23 +377,33 @@
     margin-bottom: var(--ds-space-3);
   }
 
-  .steps-more {
-    margin: var(--ds-space-6) 0 0;
-    text-align: center;
-  }
-
-  .text-link {
-    display: inline-flex;
+  .tutorial {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    min-height: var(--ds-row-height);
-    color: var(--ds-link);
-    font-size: var(--ds-text-lg);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    border-radius: var(--ds-radius-sm);
+    gap: var(--ds-space-5);
+    margin-top: var(--ds-space-8);
   }
 
-  .text-link:focus-visible,
+  .tutorial-toggle {
+    cursor: pointer;
+  }
+
+  .tutorial-player {
+    width: 100%;
+    max-width: 800px;
+  }
+
+  .tutorial-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: var(--ds-border-width) solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-surface-2);
+  }
+
   .related-card:focus-visible {
     outline: none;
     box-shadow: var(--ds-focus-ring);

@@ -13,7 +13,7 @@
   "hero-subtitle": "Match loudness to a LUFS target, right in your browser",
   "hero-description": "Bring single audio files or whole albums to a consistent loudness according to EBU R128, with true peak limiting. All processing runs locally in your browser: free, with no upload and no sign-up.",
   "hero-cta": "Get Started",
-  "hero-image-alt": "Studio monitor comparing two waveforms: original at −19 LUFS and −6 dBTP, normalized at −14 LUFS and −1 dBTP",
+  "hero-video-label": "Animation: five MP3 waveforms of different loudness are analyzed and brought to the same level",
   "guide-title": "Detailed Guide",
   "guide-toc": "Table of Contents",
   "guide-section-main": "Main Functions",

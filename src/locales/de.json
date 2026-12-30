@@ -13,7 +13,7 @@
   "hero-subtitle": "Lautstärke nach LUFS direkt im Browser angleichen",
   "hero-description": "Bringe einzelne Audiodateien oder ganze Alben auf eine einheitliche Lautheit nach EBU R128 mit True-Peak-Begrenzung. Die gesamte Verarbeitung läuft lokal in deinem Browser – kostenlos, ohne Upload und ohne Anmeldung.",
   "hero-cta": "Jetzt starten",
-  "hero-image-alt": "Studiomonitor mit dem Vergleich zweier Wellenformen: Original mit −19 LUFS und −6 dBTP, normalisiert mit −14 LUFS und −1 dBTP",
+  "hero-video-label": "Animation: Fünf unterschiedlich laute MP3-Wellenformen werden analysiert und auf die gleiche Lautstärke gebracht",
   "guide-title": "Detaillierte Anleitung",
   "guide-toc": "Inhaltsverzeichnis",
   "guide-section-main": "Hauptfunktionen",

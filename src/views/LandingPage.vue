@@ -17,17 +17,22 @@
           <router-link to="/app" class="btn-hero"> {{ t('hero-cta') }} </router-link>
         </div>
         <figure class="hero-media">
-          <img
-            :key="heroImageSrc"
-            :src="heroImageSrc"
-            :alt="t('hero-image-alt')"
-            :width="LANDING_IMAGE_WIDTH"
-            :height="LANDING_IMAGE_HEIGHT"
-            class="hero-image"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+          <!-- Startet stumm (sonst blockiert der Browser), Ton und Pause über die Bedienleiste -->
+          <video
+            ref="heroVideo"
+            class="hero-video"
+            :src="LANDING_VIDEO_URL"
+            :poster="heroPosterSrc"
+            :width="LANDING_VIDEO_WIDTH"
+            :height="LANDING_VIDEO_HEIGHT"
+            :aria-label="t('hero-video-label')"
+            :autoplay="heroAutoplay"
+            :preload="heroAutoplay ? 'auto' : 'none'"
+            muted
+            loop
+            playsinline
+            controls
+          ></video>
         </figure>
       </div>
     </section>
@@ -49,7 +54,7 @@
             type="button"
             class="btn-hero tutorial-toggle"
             aria-haspopup="dialog"
-            @click="tutorialDialog?.open()"
+            @click="openTutorial"
           >
             {{ t('tutorial-button') }}
           </button>
@@ -136,17 +141,30 @@
   import HeroNav from '../components/HeroNav.vue'
   import TutorialDialog from '../components/TutorialDialog.vue'
   import { splitHeroTitle } from '../utils/heroTitle'
-  import { LANDING_IMAGE_HEIGHT, LANDING_IMAGE_WIDTH, landingImageSrc } from '../utils/landingImage'
+  import {
+    LANDING_VIDEO_HEIGHT,
+    LANDING_VIDEO_URL,
+    LANDING_VIDEO_WIDTH,
+    landingPosterSrc,
+    shouldAutoplayLandingVideo,
+  } from '../utils/landingVideo'
   import { LANDING_FAQS, RELATED_TOOLS } from '../data/landingContent'
 
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
 
   const tutorialDialog = ref<InstanceType<typeof TutorialDialog> | null>(null)
+  const heroVideo = ref<HTMLVideoElement | null>(null)
 
-  /** Hero-Bild folgt der UI-Sprache (DE/EN). */
+  /** Öffnet das Tutorial; das Hero-Video wird stumm, damit nie zwei Tonspuren laufen. */
+  const openTutorial = (): void => {
+    if (heroVideo.value) heroVideo.value.muted = true
+    void tutorialDialog.value?.open()
+  }
+
   /** Erstes Wort in Gold, Rest in Logo-Blau (siehe kodini-layout-stage1.css). */
   const heroTitleParts = computed(() => splitHeroTitle(t('hero-title')))
-  const heroImageSrc = computed(() => landingImageSrc(locale.value, import.meta.env.BASE_URL))
+  const heroPosterSrc = landingPosterSrc(import.meta.env.BASE_URL)
+  const heroAutoplay = shouldAutoplayLandingVideo((query) => window.matchMedia(query))
 
   const features = [
     { titleKey: 'feature1-title', descKey: 'feature1-desc' },
@@ -234,7 +252,7 @@
     transition: background-color var(--ds-duration) var(--ds-ease);
   }
 
-  /* Hero-Bild: nie größer als intrinsisch (800 px), skaliert mobil auf Containerbreite.
+  /* Hero-Video: höchstens 800 px breit, skaliert mobil auf Containerbreite.
      width/height-Attribute + aspect-ratio reservieren den Platz (kein Layout-Shift). */
   .hero-media {
     max-width: 800px;
@@ -245,11 +263,11 @@
     background: var(--ds-surface-2);
   }
 
-  .hero-image {
+  .hero-video {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1120 / 625;
+    aspect-ratio: 16 / 9;
   }
 
   /* Sections alternate between page and panel surface. */

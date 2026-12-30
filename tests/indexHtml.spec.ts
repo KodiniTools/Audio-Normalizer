@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { landingImageSrc } from '../src/utils/landingImage'
+import { LANDING_POSTER_FILE } from '../src/utils/landingVideo'
 
 const ROOT = join(__dirname, '..')
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8')
@@ -32,13 +32,9 @@ describe('index.html', () => {
     }
   })
 
-  it('lädt das Hero-Bild mit demselben Dateinamen vor, den die Startseite nutzt', () => {
-    expect(head).toContain("'normalizer-landingpage-' + lang + '.webp'")
-    for (const lang of ['de', 'en']) {
-      const file = landingImageSrc(lang, '/').slice(1)
-      expect(file).toBe(`normalizer-landingpage-${lang}.webp`)
-      expect(existsSync(join(ROOT, 'public', file))).toBe(true)
-    }
+  it('lädt das Standbild des Hero-Videos vor, das die Startseite nutzt', () => {
+    expect(head).toContain(`'${LANDING_POSTER_FILE}'`)
+    expect(existsSync(join(ROOT, 'public', LANDING_POSTER_FILE))).toBe(true)
   })
 
   it('lädt keinen Google Tag Manager und kein Tracking (nur Search Console)', () => {
